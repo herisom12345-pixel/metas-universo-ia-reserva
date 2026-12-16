@@ -234,7 +234,6 @@
 .mg-note{font-size:11px;color:var(--muted);margin-top:7px}
 .mg-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#4a5072 transparent}
 .mg-scroll svg{display:block}
-.mg-fit svg{display:block;width:100%;height:auto}
 .fd-svg text{fill:#9aa3c4;font-size:12px;font-family:inherit;font-weight:650}
 .fd-svg .fd-val{fill:#fff;font-weight:850;font-size:15px}
 .fd-svg .fd-goal-label{fill:#ffd18a;font-weight:850;font-size:12px}
@@ -413,7 +412,7 @@ function renderManagement(){
     ?'Hoje, '+fmtDate(today)+' · realizado do dia × meta do dia'
     :week?'Semana de '+fmtDate(days[0])+' a '+fmtDate(days[6])+' (domingo a sábado)'
     :'Mês de '+monthName+' · contando desde 12/12';
-  const hint=day?'Arraste · dias agrupados por semana':week?'Cada barra é uma semana':'Cada barra é um mês';
+  const hint='Arraste para ver desde 12/12';
   $('followersHint').textContent=hint;$('viewsHint').textContent=hint;$('postsHint').textContent=hint;
   renderDailyCharts();
 }
@@ -459,19 +458,19 @@ function chartBuckets(field){
     for(let w=first;w<=addDays(cur,14);w=addDays(w,7)){
       const sat=addDays(w,6),future=w>cur;
       out.push({k:w,v:future?null:sumRange(field,w,sat),goal:weekGoalFor(field,w),
-        label:w.slice(5,7)===sat.slice(5,7)?Number(w.slice(8))+'–'+Number(sat.slice(8))+' '+monthNames[Number(w.slice(5,7))-1]:Number(w.slice(8))+' '+monthNames[Number(w.slice(5,7))-1]+'–'+Number(sat.slice(8))+' '+monthNames[Number(sat.slice(5,7))-1],
-        sub:w===cur?'esta semana':w<START?'desde 12/12':'',current:w===cur,future,partial:w<START});
+        label:Number(w.slice(8))+'–'+Number(sat.slice(8)),
+        sub:w===cur?'atual':w<START?'parcial':'',current:w===cur,future,partial:w<START});
     }
     return out;
   }
   // barras por mês, de dezembro/26 a 2 meses à frente
   const out=[];let ym='2026-12';const curYm=today.slice(0,7);
-  for(let i=0;i<12;i++){
+  for(let i=0;i<120;i++){
     const dim=daysInMonth(ym),from=ym==='2026-12'?START:ym+'-01',to=ym+'-'+String(dim).padStart(2,'0');
     const future=ym>curYm;
     out.push({k:ym,v:future?null:sumRange(field,from,to),goal:monthGoal(ym)[field],
       label:monthNames[Number(ym.slice(5,7))-1]+'/'+ym.slice(2,4),
-      sub:ym===curYm?'este mês':'',current:ym===curYm,future});
+      sub:ym===curYm?'atual':'',current:ym===curYm,future});
     if(ym>curYm&&out.filter(b=>b.future).length>=2)break;
     const[y,m]=ym.split('-').map(Number);ym=(m===12?y+1:y)+'-'+String(m===12?1:m+1).padStart(2,'0');
   }
@@ -479,28 +478,29 @@ function chartBuckets(field){
 }
 function mgChart(elId,field,opts){
   const today=todaySP(),data=chartBuckets(field),daily=mgPeriod==='day';
-  const colW=daily?58:0,W=daily?Math.max(360,data.length*colW+16):720,H=300,baseY=238,topY=44,plotH=baseY-topY;
-  const slot=daily?colW:(W-16)/data.length;
-  const barW=daily?38:Math.min(120,slot*0.58);
+  // Mesmo layout nos 3 modos: mesma largura de coluna/barra e rolagem horizontal.
+  const colW=58,W=Math.max(360,data.length*colW+16),H=300,baseY=238,topY=44,plotH=baseY-topY;
+  const slot=colW,barW=38;
   const max=Math.max(1,...data.map(d=>Math.max(d.v||0,(d.goal||0)*1.18)));
   const y=v=>baseY-(v/max)*plotH;
-  let svg=`<svg class="fd-svg" viewBox="0 0 ${W} ${H}" ${daily?`width="${W}"`:''} role="img" aria-label="${opts.label}">`;
+  let svg=`<svg class="fd-svg" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${opts.label}">`;
   svg+=`<defs><linearGradient id="grad-${field}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${opts.c1}"/><stop offset="1" stop-color="${opts.c2}"/></linearGradient>
   <pattern id="stripes-${field}" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${opts.c2}"/><rect width="6" height="12" fill="${opts.c3}"/></pattern></defs>`;
-  // grade leve
-  [0.25,0.5,0.75,1].forEach(f=>{const gy=baseY-plotH*f;
-    svg+=`<line x1="8" x2="${W-8}" y1="${gy}" y2="${gy}" stroke="#ffffff" stroke-opacity="0.05"/>`;});
-  // faixas de semana no modo diário
-  if(daily){
-    let i=0;
-    while(i<data.length){
-      let j=i;while(j+1<data.length&&data[j+1].week===data[i].week)j++;
-      const x1=8+slot*i,x2=8+slot*(j+1),wk=data[i].week;
-      if(Math.round((parseDate(wk)-parseDate(weekStartKey(START)))/6048e5)%2===0)
-        svg+=`<rect x="${x1}" y="${topY-26}" width="${x2-x1}" height="${baseY-topY+26}" rx="10" fill="#ffffff" fill-opacity="0.035"/>`;
-      svg+=`<text class="fd-week-label" x="${(x1+x2)/2}" y="${topY-32}" text-anchor="middle">${Number(wk.slice(8))}–${Number(addDays(wk,6).slice(8))} ${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][Number(wk.slice(5,7))-1]}</text>`;
-      i=j+1;
-    }
+  // Sem linhas de grade. Faixas de agrupamento iguais nos 3 modos:
+  // diário agrupa por semana, semanal por mês e mensal por ano.
+  const monthAbbr=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const groupOf=d=>daily?d.week:mgPeriod==='week'?d.k.slice(0,7):d.k.slice(0,4);
+  const groupLabel=g=>daily
+    ?Number(g.slice(8))+'–'+Number(addDays(g,6).slice(8))+' '+monthAbbr[Number(g.slice(5,7))-1]
+    :mgPeriod==='week'?monthAbbr[Number(g.slice(5,7))-1]+'/'+g.slice(2,4):g;
+  let gi=0,groupIndex=0;
+  while(gi<data.length){
+    let gj=gi;while(gj+1<data.length&&groupOf(data[gj+1])===groupOf(data[gi]))gj++;
+    const x1=8+slot*gi,x2=8+slot*(gj+1);
+    if(groupIndex%2===0)
+      svg+=`<rect x="${x1}" y="${topY-26}" width="${x2-x1}" height="${baseY-topY+26}" rx="10" fill="#ffffff" fill-opacity="0.035"/>`;
+    svg+=`<text class="fd-week-label" x="${(x1+x2)/2}" y="${topY-32}" text-anchor="middle">${groupLabel(groupOf(data[gi]))}</text>`;
+    gi=gj+1;groupIndex++;
   }
   svg+=`<line x1="8" x2="${W-8}" y1="${baseY}" y2="${baseY}" stroke="#3a4066" stroke-width="1.5"/>`;
   data.forEach((d,i)=>{
@@ -540,10 +540,11 @@ function mgChart(elId,field,opts){
    <div class="mg-head"><span class="mg-title">${title}</span><span class="mg-cons" data-consolidated="${field}">${cons}</span></div>
    <div class="mg-bar"><i style="width:${Math.min(100,p)}%;background:${cond==='good'?'linear-gradient(90deg,#3fae7c,#65e0aa)':cond==='warn'?'linear-gradient(90deg,#d99a3d,#ffc879)':'linear-gradient(90deg,#c94f63,#ff8fa3)'}"></i></div>
    ${note?`<div class="mg-note">${note}</div>`:''}
-   <div class="${daily?'mg-scroll':'mg-fit'}" data-chart="${field}">${svg}</div>`;
-  if(daily){const sc=$(elId).querySelector('.mg-scroll');
-    if(sc){const idx=data.findIndex(d=>d.current);
-      sc.scrollLeft=Math.max(0,8+slot*idx-sc.clientWidth*0.6);}}
+   <div class="mg-scroll" data-chart="${field}">${svg}</div>`;
+  const sc=$(elId).querySelector('.mg-scroll');
+  if(sc){const idx=data.findIndex(d=>d.current);
+    // abre nos períodos recentes; arrastando para trás vê desde 12/12
+    sc.scrollLeft=Math.max(0,8+slot*Math.max(0,idx)-sc.clientWidth*0.6);}
 }
 function renderDailyCharts(){
   mgChart('followersDaily','followers',{label:'Seguidores',plus:true,c1:'#c9b3ff',c2:'#7c5ce0',c3:'#5b479e'});
