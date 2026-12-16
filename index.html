@@ -222,12 +222,24 @@
 .period-switch button{font-size:15px;padding:13px 6px}
 #syncNote{font-size:10px;color:var(--muted);margin:6px 2px 0}
 @media(max-width:650px){.tl-scroll svg{height:250px}.mg-main{font-size:18px}}
-.consolidated{margin:2px 0 12px;padding:14px 15px;border:1px solid #4a5072;border-radius:15px;background:linear-gradient(135deg,#1b1f3a,#121528)}
-.consolidated small{display:block;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase}
-.consolidated strong{display:block;font-size:clamp(24px,6vw,34px);line-height:1.15;letter-spacing:-.8px;margin-top:5px}
-.consolidated .cons-note{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.consolidated .mg-progress{margin:11px 0 0}
-.consolidated.cond-box-good{border-color:#65e0aa88}.consolidated.cond-box-warn{border-color:#ffc87988}.consolidated.cond-box-bad{border-color:#ff8fa388}
+
+/* Rodada 16/12 01:48: gráficos modernos, consolidado compacto, sem cartões enormes */
+.mg-chart{padding:16px 16px 10px;border-radius:20px;box-shadow:0 14px 34px #0006}
+.mg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mg-title{font-size:13px;font-weight:850;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.mg-cons{font-size:clamp(19px,5vw,25px);font-weight:900;letter-spacing:-.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mg-cons small{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:0}
+.mg-bar{height:6px;border-radius:99px;background:#262b47;margin:10px 0 2px;overflow:hidden}
+.mg-bar i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
+.mg-note{font-size:11px;color:var(--muted);margin-top:7px}
+.mg-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#4a5072 transparent}
+.mg-scroll svg{display:block}
+.mg-fit svg{display:block;width:100%;height:auto}
+.fd-svg text{fill:#9aa3c4;font-size:12px;font-family:inherit;font-weight:650}
+.fd-svg .fd-val{fill:#fff;font-weight:850;font-size:15px}
+.fd-svg .fd-goal-label{fill:#ffd18a;font-weight:850;font-size:12px}
+.fd-svg .fd-week-label{fill:#8f97ba;font-size:11px;font-weight:800;letter-spacing:.4px}
+.section{margin:22px 0 9px}
 </style>
 </head>
 <body><main class="wrap">
@@ -244,11 +256,11 @@
 <button id="periodWeek" class="active" onclick="setPeriod('week')">📅 Semana</button>
 <button id="periodMonth" onclick="setPeriod('month')">🗓 Mês</button></div>
 <p class="sub" id="periodLabel" style="margin:8px 2px 0"></p>
-<div class="section"><h2>Seguidores por dia</h2><span class="hint" id="followersHint">Semana atual</span></div>
+<div class="section"><h2>Seguidores</h2><span class="hint" id="followersHint"></span></div>
 <section class="panel mg-chart followers-daily" id="followersDaily"></section>
-<div class="section"><h2>Visualizações por dia</h2><span class="hint" id="viewsHint">Semana atual</span></div>
+<div class="section"><h2>Visualizações</h2><span class="hint" id="viewsHint"></span></div>
 <section class="panel mg-chart views-chart" id="viewsDaily"></section>
-<div class="section"><h2>Publicações por dia</h2><span class="hint" id="postsHint">Semana atual</span></div>
+<div class="section"><h2>Publicações</h2><span class="hint" id="postsHint"></span></div>
 <section class="panel mg-chart posts-chart" id="postsDaily"></section>
 </section>
 
@@ -401,99 +413,142 @@ function renderManagement(){
     ?'Hoje, '+fmtDate(today)+' · realizado do dia × meta do dia'
     :week?'Semana de '+fmtDate(days[0])+' a '+fmtDate(days[6])+' (domingo a sábado)'
     :'Mês de '+monthName+' · contando desde 12/12';
-  const hint='Arraste para ver todos os dias desde 12/12';
+  const hint=day?'Arraste · dias agrupados por semana':week?'Cada barra é uma semana':'Cada barra é um mês';
   $('followersHint').textContent=hint;$('viewsHint').textContent=hint;$('postsHint').textContent=hint;
   renderDailyCharts();
 }
 
 
-function timelineDays(){
-  const today=todaySP();
-  const lastData=[...(D.serie_diaria||[]).map(r=>r.data),...(D.historico_seguidores?.serie||[]).map(r=>r.data),today].sort().pop();
-  const ym=today.slice(0,7),monthEnd=ym+'-'+String(daysInMonth(ym)).padStart(2,'0');
-  const end=lastData>monthEnd?lastData:monthEnd;
-  const out=[];let d=parseDate(START);
-  while(key(d)<=end){out.push(key(d));d.setDate(d.getDate()+1)}
-  return out;
-}
 function goalDayFor(field,k){
   const ym=k.slice(0,7),g=monthGoal(ym);
-  return g[field]/daysInMonth(ym);
+  // dezembro: meta do período desde 12/12 dividida pelos dias contados
+  return g[field]/countedDaysInMonth(ym);
 }
-function dailyChart(elId,field,goalDay,opts){
-  const days=timelineDays(),today=todaySP(),vals=dailyValues()[field];
-  const data=days.map(k=>({k,v:vals(k),goal:goalDayFor(field,k)}));
-  const max=Math.max(...data.map(d=>Math.max(d.v||0,d.goal*1.5)));
-  const colW=54,W=Math.max(360,days.length*colW+16),H=270,baseY=208,topY=42,plotH=baseY-topY,barW=34;
-  const y=v=>baseY-(v/max)*plotH;
+function addDays(k,n){const d=parseDate(k);d.setDate(d.getDate()+n);return key(d)}
+function weekStartKey(k){return key(sundayOf(parseDate(k)))}
+function sumRange(field,from,to){
+  const vals=dailyValues()[field];let total=0,has=false;
+  for(let k=from;k<=to;k=addDays(k,1)){if(k<START)continue;const v=vals(k);if(v!==null&&v!==undefined){total+=v;has=true}}
+  return has?total:null;
+}
+function weekGoalFor(field,weekStart){
+  // meta semanal derivada da meta mensal vigente naquela semana (dezembro: período desde 12/12)
+  const g=monthGoal(weekStart.slice(0,7));
+  return field==='followers'?Math.round(g.followers/4)
+    :field==='views'?Math.round(g.views/daysInMonth(weekStart.slice(0,7))*7/100)*100
+    :Math.round(g.posts/daysInMonth(weekStart.slice(0,7))*7);
+}
+function chartBuckets(field){
+  const today=todaySP(),vals=dailyValues()[field];
   const dayNames=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
   const monthNames=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-  let svg=`<svg class="fd-svg" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${opts.label} por dia, linha do tempo contínua">`;
-  svg+=`<defs><pattern id="stripes-${field}" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${opts.c2}"/><rect width="6" height="12" fill="${opts.c3}"/></pattern></defs>`;
-  svg+=`<line x1="8" x2="${W-8}" y1="${baseY}" y2="${baseY}" stroke="#38325e" stroke-width="1"/>`;
-  // marcadores de mês + barras
-  data.forEach((d,i)=>{
-    const cx=8+colW*i+colW/2,isToday=d.k===today,isBase=field==='followers'&&d.k===START;
-    if(d.k.slice(8)==='01'||i===0){
-      svg+=`<line x1="${8+colW*i}" x2="${8+colW*i}" y1="${topY-14}" y2="${baseY}" stroke="#4a5072" stroke-width="1" stroke-dasharray="2 5"/>`;
-      svg+=`<text x="${8+colW*i+4}" y="${topY-20}" font-size="11" font-weight="800" fill="#c5b9ff">${monthNames[Number(d.k.slice(5,7))-1]}/${d.k.slice(2,4)}</text>`;
+  if(mgPeriod==='day'){
+    // todos os dias desde 12/12 até o fim da semana atual, agrupados por semana
+    const end=addDays(weekStartKey(today),6),out=[];
+    for(let k=START;k<=end;k=addDays(k,1)){
+      out.push({k,v:k===START&&field==='followers'?null:vals(k),goal:goalDayFor(field,k),
+        label:dayNames[parseDate(k).getDay()]+' '+Number(k.slice(8)),
+        sub:k===today?'hoje':k===START&&field==='followers'?'base':'',
+        current:k===today,future:k>today,week:weekStartKey(k)});
     }
-    if(isBase){
-      svg+=`<rect x="${cx-barW/2}" y="${baseY-6}" width="${barW}" height="6" rx="3" fill="#3a3f5e"/>`;
-      svg+=`<text x="${cx}" y="${baseY-14}" text-anchor="middle" font-size="10">base</text>`;
-    }else if(d.v!==null&&d.v!==undefined){
-      const h=Math.max(4,baseY-y(d.v));
-      const ratio=d.goal?d.v/d.goal:0;
-      const fill=isToday?`url(#stripes-${field})`:ratio>=1?'#3fae7c':ratio>=0.7?'#d99a3d':'#c94f63';
-      svg+=`<rect x="${cx-barW/2}" y="${baseY-h}" width="${barW}" height="${h}" rx="6" fill="${fill}"/>`;
-      svg+=`<text class="fd-val" x="${cx}" y="${baseY-h-8}" text-anchor="middle">${opts.plus&&d.v>0?'+':''}${fmt(d.v)}</text>`;
+    return out;
+  }
+  if(mgPeriod==='week'){
+    // barras por semana (dom–sáb), da semana da base até 2 semanas à frente
+    const first=weekStartKey(START),cur=weekStartKey(today),out=[];
+    for(let w=first;w<=addDays(cur,14);w=addDays(w,7)){
+      const sat=addDays(w,6),future=w>cur;
+      out.push({k:w,v:future?null:sumRange(field,w,sat),goal:weekGoalFor(field,w),
+        label:w.slice(5,7)===sat.slice(5,7)?Number(w.slice(8))+'–'+Number(sat.slice(8))+' '+monthNames[Number(w.slice(5,7))-1]:Number(w.slice(8))+' '+monthNames[Number(w.slice(5,7))-1]+'–'+Number(sat.slice(8))+' '+monthNames[Number(sat.slice(5,7))-1],
+        sub:w===cur?'esta semana':w<START?'desde 12/12':'',current:w===cur,future,partial:w<START});
+    }
+    return out;
+  }
+  // barras por mês, de dezembro/26 a 2 meses à frente
+  const out=[];let ym='2026-12';const curYm=today.slice(0,7);
+  for(let i=0;i<12;i++){
+    const dim=daysInMonth(ym),from=ym==='2026-12'?START:ym+'-01',to=ym+'-'+String(dim).padStart(2,'0');
+    const future=ym>curYm;
+    out.push({k:ym,v:future?null:sumRange(field,from,to),goal:monthGoal(ym)[field],
+      label:monthNames[Number(ym.slice(5,7))-1]+'/'+ym.slice(2,4),
+      sub:ym===curYm?'este mês':'',current:ym===curYm,future});
+    if(ym>curYm&&out.filter(b=>b.future).length>=2)break;
+    const[y,m]=ym.split('-').map(Number);ym=(m===12?y+1:y)+'-'+String(m===12?1:m+1).padStart(2,'0');
+  }
+  return out;
+}
+function mgChart(elId,field,opts){
+  const today=todaySP(),data=chartBuckets(field),daily=mgPeriod==='day';
+  const colW=daily?58:0,W=daily?Math.max(360,data.length*colW+16):720,H=300,baseY=238,topY=44,plotH=baseY-topY;
+  const slot=daily?colW:(W-16)/data.length;
+  const barW=daily?38:Math.min(120,slot*0.58);
+  const max=Math.max(1,...data.map(d=>Math.max(d.v||0,(d.goal||0)*1.18)));
+  const y=v=>baseY-(v/max)*plotH;
+  let svg=`<svg class="fd-svg" viewBox="0 0 ${W} ${H}" ${daily?`width="${W}"`:''} role="img" aria-label="${opts.label}">`;
+  svg+=`<defs><linearGradient id="grad-${field}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${opts.c1}"/><stop offset="1" stop-color="${opts.c2}"/></linearGradient>
+  <pattern id="stripes-${field}" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${opts.c2}"/><rect width="6" height="12" fill="${opts.c3}"/></pattern></defs>`;
+  // grade leve
+  [0.25,0.5,0.75,1].forEach(f=>{const gy=baseY-plotH*f;
+    svg+=`<line x1="8" x2="${W-8}" y1="${gy}" y2="${gy}" stroke="#ffffff" stroke-opacity="0.05"/>`;});
+  // faixas de semana no modo diário
+  if(daily){
+    let i=0;
+    while(i<data.length){
+      let j=i;while(j+1<data.length&&data[j+1].week===data[i].week)j++;
+      const x1=8+slot*i,x2=8+slot*(j+1),wk=data[i].week;
+      if(Math.round((parseDate(wk)-parseDate(weekStartKey(START)))/6048e5)%2===0)
+        svg+=`<rect x="${x1}" y="${topY-26}" width="${x2-x1}" height="${baseY-topY+26}" rx="10" fill="#ffffff" fill-opacity="0.035"/>`;
+      svg+=`<text class="fd-week-label" x="${(x1+x2)/2}" y="${topY-32}" text-anchor="middle">${Number(wk.slice(8))}–${Number(addDays(wk,6).slice(8))} ${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][Number(wk.slice(5,7))-1]}</text>`;
+      i=j+1;
+    }
+  }
+  svg+=`<line x1="8" x2="${W-8}" y1="${baseY}" y2="${baseY}" stroke="#3a4066" stroke-width="1.5"/>`;
+  data.forEach((d,i)=>{
+    const cx=8+slot*i+slot/2;
+    if(d.v!==null&&d.v!==undefined){
+      const h=Math.max(5,baseY-y(d.v)),ratio=d.goal?d.v/d.goal:0;
+      const fill=d.current?`url(#stripes-${field})`:d.partial?'#454b74':ratio>=1?`url(#grad-${field})`:ratio>=0.7?'#d99a3d':'#c94f63';
+      if(d.current)svg+=`<rect x="${cx-barW/2-5}" y="${baseY-h-5}" width="${barW+10}" height="${h+5}" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-dasharray="4 4"/>`;
+      svg+=`<rect x="${cx-barW/2}" y="${baseY-h}" width="${barW}" height="${h}" rx="8" fill="${fill}"/>`;
+      svg+=`<text class="fd-val" x="${cx}" y="${baseY-h-10}" text-anchor="middle">${opts.plus&&d.v>0?'+':''}${fmt(d.v)}</text>`;
     }else{
-      svg+=`<rect x="${cx-barW/2}" y="${baseY-5}" width="${barW}" height="5" rx="2.5" fill="none" stroke="#3a3f5e" stroke-dasharray="3 3"/>`;
+      svg+=`<rect x="${cx-barW/2}" y="${baseY-7}" width="${barW}" height="7" rx="3.5" fill="none" stroke="#454b74" stroke-dasharray="4 4"/>`;
     }
-    const dow=dayNames[parseDate(d.k).getDay()];
-    svg+=`<text x="${cx}" y="${baseY+20}" text-anchor="middle" ${isToday?'fill="#ffffff" font-weight="800"':''}>${dow} ${Number(d.k.slice(8))}</text>`;
-    if(isToday)svg+=`<text x="${cx}" y="${baseY+38}" text-anchor="middle">hoje</text>`;
+    svg+=`<text x="${cx}" y="${baseY+22}" text-anchor="middle" ${d.current?'fill="#ffffff" font-weight="850"':''}>${d.label}</text>`;
+    if(d.sub)svg+=`<text x="${cx}" y="${baseY+40}" text-anchor="middle">${d.sub}</text>`;
   });
-  // linha de meta diária (degraus por mês)
+  // linha de meta (degraus por período)
   let path='';
-  data.forEach((d,i)=>{
-    const x1=8+colW*i,x2=x1+colW,gy=y(d.goal);
-    path+=(i===0?`M${x1},${gy}`:`L${x1},${gy}`)+`L${x2},${gy}`;
-  });
-  svg+=`<path d="${path}" fill="none" stroke="#ffd18a" stroke-width="2" stroke-dasharray="7 6"/>`;
-  svg+=`<text class="fd-goal-label" x="${W-10}" y="${y(data[data.length-1].goal)-8}" text-anchor="end">Meta: ~${dec1(goalDay)}/dia</text></svg>`;
-  const real=periodRealized()[field];
-  const goal=mgPeriod==='day'?GOALS.day[field]:mgPeriod==='week'?GOALS.week[field]:GOALS.month[field];
-  const p=pct(real,goal);
-  const elapsed=mgPeriod==='day'?1:mgPeriod==='week'?periodDays().filter(k=>k<=today).length/7:Math.min(1,Math.max(0,(parseDate(today)-parseDate(START))/864e5+1)/countedDaysInMonth(today.slice(0,7)));
-  const cond=condClass(p,elapsed*100);
-  const goalFmt=mgPeriod==='day'?'~'+dec1(goal):fmt(Math.round(goal));
+  data.forEach((d,i)=>{const x1=8+slot*i,x2=x1+slot,gy=y(d.goal||0);
+    path+=(i===0?`M${x1},${gy}`:`L${x1},${gy}`)+`L${x2},${gy}`;});
+  svg+=`<path d="${path}" fill="none" stroke="#ffd18a" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round"/>`;
+  const cur=data.find(d=>d.current)||data[data.length-1];
+  const goalLabel=mgPeriod==='day'?'Meta: ~'+dec1(cur.goal)+'/dia':mgPeriod==='week'?'Meta: '+fmt(Math.round(cur.goal))+'/semana':'Meta: '+fmt(Math.round(cur.goal))+'/mês';
+  svg+=`<text class="fd-goal-label" x="${W-10}" y="${Math.max(16,y(cur.goal||0)-10)}" text-anchor="end">${goalLabel}</text></svg>`;
+  // consolidado compacto do período atual
+  const real=cur.v,goal=cur.goal,p=real===null||real===undefined?0:pct(real,goal);
   const unit=field==='followers'?'seguidores':field==='views'?'views':'publicações';
-  const pendingToday=field==='views'&&dailyValues().views(today)===null;
-  const title=mgPeriod==='day'?'Hoje':mgPeriod==='week'?'Consolidado da semana':'Consolidado do mês';
-  const main=(mgPeriod==='day'&&pendingToday)
-    ?`aguardando de ${goalFmt} ${unit}`
-    :`${opts.plus?'+':''}${fmt(real)} de ${mgPeriod!=='day'&&opts.plus?'+':''}${goalFmt} ${unit} · <span class="cond-${cond}">${p}%</span>`;
-  const note=pendingToday
-    ?'Instagram ainda não fechou o dia de hoje.'
-    :'Meta diária: ~'+dec1(goalDay)+' '+unit+'/dia';
+  const title=mgPeriod==='day'?'Hoje':mgPeriod==='week'?'Semana':'Mês';
+  const elapsed=mgPeriod==='day'?1:mgPeriod==='week'?periodDays().filter(k=>k<=today).length/7
+    :Math.min(1,Math.max(0,(parseDate(today)-parseDate(START))/864e5+1)/countedDaysInMonth(today.slice(0,7)));
+  const cond=condClass(p,elapsed*100);
+  const pending=real===null||real===undefined;
+  const cons=pending?`aguardando <small>de ${fmt(Math.round(goal))} ${unit}</small>`
+    :`${opts.plus&&real>0?'+':''}${fmt(real)} <small>de ${opts.plus?'+':''}${fmt(Math.round(goal))} ${unit} ·</small> <span class="cond-${cond}">${p}%</span>`;
+  const note=field==='views'&&dailyValues().views(today)===null?'Instagram ainda não fechou o dia de hoje.':'';
   $(elId).innerHTML=`
-   <div class="consolidated cond-box-${pendingToday&&mgPeriod==='day'?'warn':cond}" data-consolidated="${field}">
-    <small>${title}</small>
-    <strong>${main}</strong>
-    <span class="cons-note">${note}</span>
-    ${mgPeriod==='day'&&pendingToday?'':bar(p,cond==='good'?'linear-gradient(90deg,#3fae7c,#65e0aa)':cond==='warn'?'linear-gradient(90deg,#d99a3d,#ffc879)':'linear-gradient(90deg,#c94f63,#ff8fa3)')}
-   </div>
-   <div class="tl-scroll" data-timeline="${field}">${svg}</div>`;
-  // começa rolado para os dias recentes (hoje visível, com contexto à esquerda)
-  const sc=$(elId).querySelector('.tl-scroll');
-  if(sc){const todayIdx=days.indexOf(today);
-    sc.scrollLeft=Math.max(0,8+colW*todayIdx-sc.clientWidth*0.55);}
+   <div class="mg-head"><span class="mg-title">${title}</span><span class="mg-cons" data-consolidated="${field}">${cons}</span></div>
+   <div class="mg-bar"><i style="width:${Math.min(100,p)}%;background:${cond==='good'?'linear-gradient(90deg,#3fae7c,#65e0aa)':cond==='warn'?'linear-gradient(90deg,#d99a3d,#ffc879)':'linear-gradient(90deg,#c94f63,#ff8fa3)'}"></i></div>
+   ${note?`<div class="mg-note">${note}</div>`:''}
+   <div class="${daily?'mg-scroll':'mg-fit'}" data-chart="${field}">${svg}</div>`;
+  if(daily){const sc=$(elId).querySelector('.mg-scroll');
+    if(sc){const idx=data.findIndex(d=>d.current);
+      sc.scrollLeft=Math.max(0,8+slot*idx-sc.clientWidth*0.6);}}
 }
 function renderDailyCharts(){
-  dailyChart('followersDaily','followers',GOALS.day.followers,{label:'Novos seguidores',plus:true,c1:'#b79cff',c2:'#7c5ce0',c3:'#5b479e'});
-  dailyChart('viewsDaily','views',GOALS.day.views,{label:'Visualizações',plus:false,c1:'#8de6ef',c2:'#2f9db8',c3:'#1f6d84'});
-  dailyChart('postsDaily','posts',GOALS.day.posts,{label:'Publicações',plus:false,c1:'#9de8bf',c2:'#3fae7c',c3:'#2a7a56'});
+  mgChart('followersDaily','followers',{label:'Seguidores',plus:true,c1:'#c9b3ff',c2:'#7c5ce0',c3:'#5b479e'});
+  mgChart('viewsDaily','views',{label:'Visualizações',plus:false,c1:'#9deef7',c2:'#2f9db8',c3:'#1f6d84'});
+  mgChart('postsDaily','posts',{label:'Publicações',plus:false,c1:'#a9f0c6',c2:'#3fae7c',c3:'#2a7a56'});
 }
 
 
