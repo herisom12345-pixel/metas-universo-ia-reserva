@@ -1,91 +1,31 @@
-# Metas Universo IA · Reserva
+# Metas Universo IA · Insights (aplicativo reserva)
 
-Aplicativo **reserva** do painel de metas do Instagram **@universo___ai**: uma cópia do aplicativo original
-([metas-universo-ia](https://github.com/herisom12345-pixel/metas-universo-ia), em produção em
-https://metas-universo-ia.vercel.app), com visual redesenhado — tema espacial roxo/violeta cósmico,
-cards com profundidade, navegação por abas mais elegante e microinterações — e uma aba nova:
-**🎬 Vídeos Novos**, com o desempenho das séries de vídeos (parte por parte).
+Aplicativo **somente de insights reais** do Instagram @universo___ai, instalável no Android (PWA).
+Postagem, robô e integração com a Fábrica continuam **somente no aplicativo original** (metas-universo-ia).
+Este reserva não chama Supabase nem nenhum servidor: o "banco de dados" é o Bambu (Muse), que coleta
+os números reais do Instagram e atualiza os arquivos JSON deste repositório todos os dias às 21h,
+junto com a produção da série do dia seguinte.
 
-O aplicativo original **não é alterado** por este repositório. Todas as funcionalidades e chamadas de
-API existentes foram mantidas iguais (mesmos endpoints do Supabase, mesmos elementos e fluxos).
+## Endereço
+https://herisom12345-pixel.github.io/metas-universo-ia-reserva/
 
-## O que tem de novo em relação ao original
-
-- Visual mais moderno: fundo cósmico com estrelas, gradientes violeta/rosa/ciano, cards em vidro
-  fosco com sombra suave, abas em pílula roláveis no celular e estados de hover/foco.
-- Aba **🎬 Vídeos Novos**: cards por série com totais, tabela por parte (views, curtidas, comentários,
-  compartilhamentos, salvos e seguidores vindos do post), destaque para a melhor parte e comparação
-  das views com a mediana histórica do perfil (141 views por Reel). Mostra a data/hora da última
-  atualização dos números.
-- Título e manifest identificados como **Reserva**.
-
-## Aba Vídeos Novos e o arquivo `videos.json`
-
-A aba lê o arquivo `videos.json` na raiz do app (sem depender do Supabase, funciona em qualquer
-endereço). Formato:
-
-```json
-{
-  "atualizado_em": "2026-12-15T23:52:00-03:00",
-  "mediana_views_historica": 141,
-  "series": [
-    {
-      "tema": "Nome da série",
-      "descricao": "Resumo curto da série",
-      "nota": "Observação opcional exibida no card",
-      "partes": [
-        {
-          "parte": 1,
-          "titulo": "Título da parte",
-          "status": "postado",
-          "postado_em": "2026-12-15T23:49:00-03:00",
-          "link": "https://www.instagram.com/reel/XXXX/",
-          "views": 0, "curtidas": 1, "comentarios": 0,
-          "compartilhamentos": 0, "salvos": 0, "seguidores": 0
-        },
-        {
-          "parte": 2,
-          "titulo": "Título da parte",
-          "status": "agendado",
-          "agendado_para": "2026-12-16T17:00:00-03:00",
-          "link": null,
-          "views": null, "curtidas": null, "comentarios": null,
-          "compartilhamentos": null, "salvos": null, "seguidores": null
-        }
-      ]
-    }
-  ]
-}
-```
-
-Regras: parte `agendado` usa `agendado_para` e métricas `null` (nada é inventado); ao postar, troque
-para `status: "postado"`, preencha `postado_em`, `link` e as métricas medidas no Instagram, e atualize
-`atualizado_em`. Séries novas entram como novos itens em `series` (a mais recente primeiro, se quiser).
-
-## Como publicar o reserva
-
-Opção A — **Vercel** (igual ao original): crie um projeto novo no Vercel conectado a este repositório
-(`metas-universo-ia-reserva`), servindo a raiz do repositório. Não há chaves privadas no frontend.
-
-Opção B — **GitHub Pages**: em Settings → Pages deste repositório, publique a branch `main` na raiz.
-
-## Aviso importante sobre os dados das telas antigas (CORS)
-
-As telas originais (metas, ranking, ordens, configurações) chamam as Edge Functions do Supabase
-(projeto `piewhfwladrfpbwnnpyv`). A função `instagram-insights` só aceita requisições do domínio
-oficial (CORS restrito a https://metas-universo-ia.vercel.app). Portanto:
-
-- A aba **🎬 Vídeos Novos funciona em qualquer endereço**, porque lê o `videos.json` local.
-- As telas antigas só carregam dados do Supabase quando o reserva estiver num domínio liberado no
-  CORS da Edge Function. Para liberar um novo endereço, é preciso atualizar a constante de origem
-  permitida na função e fazer o deploy dela no Supabase (isso mexe no backend de produção — faça com
-  cuidado e teste o app original depois).
+## Como baixar/instalar no Android
+1. Abra o endereço acima no Chrome do celular.
+2. Toque no botão "Instalar aplicativo" dentro do app, ou no menu ⋮ do Chrome → "Instalar aplicativo"
+   (ou "Adicionar à tela inicial").
+3. O ícone "Universo IA" aparece na tela inicial e abre em tela cheia, como um app da loja.
+Também há um ZIP com todos os arquivos para baixar e guardar.
 
 ## Arquivos
+- `index.html` — o aplicativo (Visão geral/Metas, Dashboards, Ranking, Vídeos Novos).
+- `dados.json` — insights reais: perfil, totais do período, metas e progresso, série diária e ranking.
+  Campo `atualizado_em` mostra quando o Bambu coletou; fuso America/Sao_Paulo.
+- `videos.json` — desempenho das séries de vídeos novos, parte a parte.
+- `manifest.webmanifest`, `sw.js`, `icons/` — instalação PWA e funcionamento offline com os últimos dados.
+- `.nojekyll` — publica no GitHub Pages sem processamento Jekyll.
 
-- `index.html`: aplicação web (cópia redesenhada do original + aba Vídeos Novos).
-- `videos.json`: desempenho das séries de vídeos novos (atualizado diariamente).
-- `manifest.webmanifest`, `sw.js`, `icons/icon.svg`: PWA básico do reserva.
-- `src/index.html`: cópia histórica da origem publicada do app original (sem alterações).
-- `supabase/functions/instagram-insights/index.ts` e `supabase/migrations/`: referência do backend
-  atual, copiada do repositório original. Secrets ficam só no Supabase, nunca neste repositório.
+## Atualização dos dados
+Diariamente às 21h o Bambu lê o Instagram (perfil, insights da conta, posts e métricas por vídeo),
+reescreve `dados.json` e `videos.json` sem inventar números (dia ainda não fechado pelo Instagram
+fica como aguardando) e sobe para este repositório; o GitHub Pages republica em 1–2 minutos e o
+aplicativo instalado pega os dados novos ao abrir.
