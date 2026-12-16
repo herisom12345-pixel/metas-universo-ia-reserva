@@ -483,8 +483,13 @@ function chartBuckets(field){
 function mgChart(elId,field,opts){
   const today=todaySP(),data=chartBuckets(field),daily=mgPeriod==='day';
   // Mesmo layout nos 3 modos: mesma largura de coluna/barra e rolagem horizontal.
-  const colW=58,W=Math.max(360,data.length*colW+16),H=248,baseY=192,topY=42,plotH=baseY-topY;
-  const slot=colW,barW=38;
+  const H=248,baseY=192,topY=42,plotH=baseY-topY;
+  // Diário: colunas fixas com rolagem. Semanal/Mensal: barras distribuídas
+  // pela largura inteira do cartão, sem metade vazia.
+  const avail=($(elId).clientWidth||392)-32;
+  let colW=58,W=Math.max(360,data.length*colW+16);
+  if(!daily){W=Math.max(320,avail);colW=(W-16)/data.length;}
+  const slot=colW,barW=daily?38:Math.min(64,Math.max(40,colW*0.58));
   // Escala inteligente: teto perto dos valores reais para o gráfico preencher o
   // cartão. Pico que destoa muito (ex.: +20 seguidores) é cortado com marca de
   // quebra e o valor rotulado continua sendo o real. Meta muito acima do
@@ -531,7 +536,7 @@ function mgChart(elId,field,opts){
     const cx=8+slot*i+slot/2;
     if(d.v!==null&&d.v!==undefined){
       const clipped=d.v>cap,h=Math.max(6,baseY-y(d.v)),ratio=paceRatio(d);
-      const fill=d.current?`url(#stripes-${field})`:d.partial?'#454b74':ratio>=1?`url(#grad-${field})`:ratio>=0.6?'#d99a3d':'#c94f63';
+      const fill=d.current?`url(#grad-${field})`:d.partial?'#454b74':ratio>=1?`url(#grad-${field})`:ratio>=0.6?'#d99a3d':'#c94f63';
       if(d.current)svg+=`<rect x="${cx-barW/2-5}" y="${baseY-h-5}" width="${barW+10}" height="${h+5}" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-dasharray="4 4"/>`;
       svg+=`<rect x="${cx-barW/2}" y="${baseY-h}" width="${barW}" height="${h}" rx="8" fill="${fill}"/>`;
       if(clipped)svg+=`<path d="M${cx-barW/2-2},${baseY-h+14} l${barW/3},-7 l${barW/3},7 l${barW/3},-7" fill="none" stroke="#0c0d19" stroke-width="3.5" stroke-linejoin="round"/>`;
@@ -544,7 +549,7 @@ function mgChart(elId,field,opts){
   });
   // linha de meta (degraus por período)
   let path='';
-  data.forEach((d,i)=>{const x1=8+slot*i,x2=x1+slot,gy=y(d.goal||0);
+  data.forEach((d,i)=>{const x1=i===0?8:8+slot*i,x2=i===data.length-1?W-8:8+slot*(i+1),gy=y(d.goal||0);
     path+=(i===0?`M${x1},${gy}`:`L${x1},${gy}`)+`L${x2},${gy}`;});
   svg+=`<path d="${path}" fill="none" stroke="#ffd18a" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round"/>`;
   const cur=data.find(d=>d.current)||data[data.length-1];
@@ -569,8 +574,9 @@ function mgChart(elId,field,opts){
    <div class="mg-scroll" data-chart="${field}">${svg}</div>`;
   const sc=$(elId).querySelector('.mg-scroll');
   if(sc){const idx=data.findIndex(d=>d.current);
-    // abre nos períodos recentes; arrastando para trás vê desde 12/12
-    sc.scrollLeft=Math.max(0,8+slot*Math.max(0,idx)-sc.clientWidth*0.6);}
+    // Diário abre nos dias recentes; arrastando para trás vê desde 12/12.
+    // Semanal/Mensal ocupam a largura toda, sem rolagem inicial.
+    sc.scrollLeft=daily?Math.max(0,8+slot*Math.max(0,idx)-sc.clientWidth*0.6):0;}
 }
 function renderDailyCharts(){
   mgChart('followersDaily','followers',{label:'Seguidores',plus:true,c1:'#c9b3ff',c2:'#7c5ce0',c3:'#5b479e'});
