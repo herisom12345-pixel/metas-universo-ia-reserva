@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-16T01:25:55-03:00",
+ "atualizado_em": "2026-12-16T01:36:22-03:00",
  "fuso": "America/Sao_Paulo",
  "fonte": "Instagram (coletado pelo Bambu)",
  "perfil": {
@@ -46,7 +46,7 @@
  "periodo": {
   "inicio": "2026-11-15",
   "fim": "2026-12-14",
-  "nota": "Último dia fechado: 14/12. Views de 15/12 ainda não fecharam no Instagram (conferido em 16/12 à 01:25)."
+  "nota": "Último dia fechado: 14/12. Views de 15/12 ainda não fecharam no Instagram (conferido em 16/12 à 01:36)."
  },
  "totais": {
   "views": 2918,
@@ -214,6 +214,11 @@
    "data": "2026-12-15",
    "views": null,
    "publicacoes_feed": 4
+  },
+  {
+   "data": "2026-12-16",
+   "views": null,
+   "publicacoes_feed": 0
   }
  ],
  "ranking": [
@@ -320,7 +325,7 @@
    "titulo": "Juliane Koepcke — Parte 1",
    "link": "https://www.instagram.com/reel/Dg_kVxVwg4P/",
    "postado_em": "2026-12-15T23:49:32-03:00",
-   "views": 115,
+   "views": 116,
    "curtidas": 1,
    "comentarios": 0,
    "compartilhamentos": 0,

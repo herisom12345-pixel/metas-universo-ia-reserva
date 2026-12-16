@@ -201,6 +201,27 @@
 .period-switch button{flex:1;border:0;border-radius:12px;background:transparent;color:var(--muted);padding:16px 10px;font-size:17px;font-weight:900;cursor:pointer}
 .period-switch button.active{background:linear-gradient(120deg,#7660db,#c05bb0);color:#fff;box-shadow:0 6px 20px #7c5ce066}
 .period-caption{font-size:11px;color:var(--muted);margin:8px 2px 0;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+
+/* Rodada 16/12: cartões menores, cor condicional, gráficos maiores roláveis */
+.mini{padding:10px 12px;border-radius:14px}.mini strong{font-size:19px;margin-top:3px}
+.summary{gap:9px;margin-bottom:14px}
+.management-card{padding:12px 13px;border-radius:15px}.mg-main{font-size:20px;margin:4px 0}
+.mg-status{margin:6px 0 2px;padding:4px 8px}.mg-advice{padding-top:7px;margin-top:7px}
+.management-grid{gap:9px;margin:10px 0}.management-hero{padding:14px 16px;margin:12px 0}
+.management-hero h2{font-size:21px;margin:5px 0}
+.fd-stats{gap:7px;margin-bottom:10px}.fd-stat{padding:8px 10px;border-radius:11px}
+.fd-stat strong{font-size:17px;margin-top:2px}
+.mg-chart{padding:13px 14px}
+.cond-good{color:var(--green)!important}.cond-warn{color:var(--orange)!important}.cond-bad{color:#ff8fa3!important}
+.management-card.cond-card-good{box-shadow:inset 0 0 0 1px #65e0aa55}
+.management-card.cond-card-warn{box-shadow:inset 0 0 0 1px #ffc87955}
+.management-card.cond-card-bad{box-shadow:inset 0 0 0 1px #ff8fa355}
+.tl-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#4a5072 transparent;padding-bottom:4px}
+.tl-scroll svg{display:block;height:270px}
+.fd-svg text{font-size:12px}.fd-svg .fd-val{font-size:14px}
+.period-switch button{font-size:15px;padding:13px 6px}
+#syncNote{font-size:10px;color:var(--muted);margin:6px 2px 0}
+@media(max-width:650px){.tl-scroll svg{height:250px}.mg-main{font-size:18px}}
 </style>
 </head>
 <body><main class="wrap">
@@ -208,12 +229,13 @@
 <section class="hero"><div class="eyebrow">Acompanhamento sem interrupções</div><h1>Metas Universo IA<span class="badge-reserva">INSIGHTS</span></h1></section>
 <div class="statusline"><span class="status warn" id="connectionStatus">Carregando insights…</span><span class="sub" id="updatedAt">Aguardando dados</span></div>
 <section class="summary" style="margin-top:14px"><div class="mini"><small>Seguidores atuais</small><strong id="followersNow">—</strong></div><div class="mini"><small>Visualizações desde 12/12</small><strong id="viewsNow">—</strong></div><div class="mini"><small>Dias registrados</small><strong id="daysCount">0</strong></div></section>
-<div class="actions"><button class="btn primary" id="syncBtn" onclick="syncNow()">↻ Atualizar agora</button><button class="btn" id="installBtn" onclick="installPWA()">⇩ Instalar aplicativo</button></div>
+<div class="actions"><button class="btn primary" id="syncBtn" onclick="syncNow()">↻ Atualizar agora</button><button class="btn" id="installBtn" onclick="installPWA()">⇩ Instalar aplicativo</button></div><p id="syncNote">Números da última coleta do Bambu (diária às 21h). O botão busca a versão mais recente publicada.</p>
 <nav class="tabs" aria-label="Seções do painel"><button class="tab active" data-tab="management" onclick="showTab('management')">✦ Análise gerencial</button><button class="tab" data-tab="charts" onclick="showTab('charts')">◈ Dashboards</button><button class="tab" data-tab="ranking" onclick="showTab('ranking')">🏆 Ranking dos Posts</button><button class="tab" data-tab="videos" onclick="showTab('videos')">🎬 Vídeos Novos</button><button class="tab" data-tab="settings" onclick="showTab('settings')">⚙ Configuração</button></nav>
 
 <section id="managementTab"><div class="management-hero"><div class="eyebrow">VISÃO EXECUTIVA · UNIVERSO IA</div><h2>Como está o seu Instagram?</h2><p>Os 3 pilares do perfil, direto ao ponto. Contagem desde 12/12.</p></div>
 <p class="period-caption">Ver período</p>
 <div class="period-switch" role="tablist" aria-label="Período">
+<button id="periodDay" onclick="setPeriod('day')">☀️ Diário</button>
 <button id="periodWeek" class="active" onclick="setPeriod('week')">📅 Semana</button>
 <button id="periodMonth" onclick="setPeriod('month')">🗓 Mês</button></div>
 <p class="sub" id="periodLabel" style="margin:8px 2px 0"></p>
@@ -238,10 +260,6 @@
 <section class="panel chart-panel heatmap-panel"><h3>Visualizações</h3><div class="sub" id="viewsHeatSub">Desde 12/12</div><div id="viewsHeatmap"></div></section>
 <section class="panel chart-panel heatmap-panel"><h3>Publicações</h3><div class="sub" id="postsHeatSub">Desde 12/12</div><div id="postsHeatmap"></div></section>
 </div>
-<section class="panel monthly-evolution-panel">
- <div class="monthly-evolution-head"><div><span class="monthly-evolution-kicker views-kicker">EVOLUÇÃO</span><h3>Visualizações por mês</h3></div><span class="monthly-evolution-icon views-evolution-icon">◉</span></div>
- <div id="monthlyViewsEvolution" class="monthly-evolution-chart"></div>
-</section>
 </section>
 
 <section id="rankingTab" hidden><div class="ranking-hero"><div class="eyebrow">LIGA UNIVERSO IA · TEMPORADA ATUAL</div><h2>🏆 Ranking dos Posts</h2><p>Publicações recentes, números reais.</p></div><div class="ranking-tabs"><button class="active" data-ranking="general" onclick="showRanking('general')">🏆 Geral</button><button data-ranking="views" onclick="showRanking('views')">👁 Views</button><button data-ranking="comments" onclick="showRanking('comments')">💬 Comentários</button><button data-ranking="likes" onclick="showRanking('likes')">❤️ Curtidas</button></div><div id="rankingLeague"></div><p class="league-note">Pontos = média de views, curtidas e comentários vs. o melhor post.</p></section>
@@ -317,6 +335,7 @@ function countedSerie(){return serie().filter(r=>r.data>=START)}
 function sundayOf(d){const x=new Date(d);x.setDate(x.getDate()-x.getDay());return x}
 function periodDays(){
   const today=todaySP();
+  if(mgPeriod==='day')return[today];
   if(mgPeriod==='week'){const sun=sundayOf(parseDate(today));
     return Array.from({length:7},(_,i)=>{const d=new Date(sun);d.setDate(d.getDate()+i);return key(d)});}
   const ym=today.slice(0,7),dim=daysInMonth(ym);
@@ -365,96 +384,136 @@ function renderHeader(){
 function mgCard(cls,kicker,title,main,meta,p,advice,hasData=true,expected=null){
   return `<div class="mg-kicker">${kicker}</div><h3>${title}</h3>${statusChip(p,hasData,expected)}
   <div class="mg-main">${main}</div><div class="mg-meta">${meta}</div>
-  ${hasData?bar(p)+`<div class="mg-meta"><strong>${p}%</strong> da meta</div>`:''}
+  ${hasData?bar(p,condClass(p,expected)==='good'?'linear-gradient(90deg,#3fae7c,#65e0aa)':condClass(p,expected)==='warn'?'linear-gradient(90deg,#d99a3d,#ffc879)':'linear-gradient(90deg,#c94f63,#ff8fa3)')+`<div class="mg-meta"><strong class="cond-${condClass(p,expected)}">${p}%</strong> da meta</div>`:''}
   <div class="mg-advice">${advice}</div>`;
 }
 function setPeriod(p){mgPeriod=p;
+  $('periodDay').classList.toggle('active',p==='day');
   $('periodWeek').classList.toggle('active',p==='week');
   $('periodMonth').classList.toggle('active',p==='month');
   renderManagement();}
+function condClass(p,expected){if(expected===null||expected===undefined||expected<=0)return p>=100?'good':p>=70?'warn':'bad';
+  return p>=expected?'good':p>=expected*0.7?'warn':'bad'}
 function renderManagement(){
-  const week=mgPeriod==='week';
-  const goal=week?GOALS.week:GOALS.month;
+  const mode=mgPeriod,week=mode==='week',day=mode==='day';
+  const goal=day?GOALS.day:week?GOALS.week:GOALS.month;
   const real=periodRealized();
-  const days=periodDays(),today=todaySP();
+  const days=periodDays(),today=todaySP(),vals=dailyValues();
   const monthName=parseDate(today.slice(0,7)+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
-  $('periodLabel').textContent=week
-    ?'Semana de '+fmtDate(days[0])+' a '+fmtDate(days[6])+' (domingo a sábado)'
-    :'Mês de '+monthName+' · contando desde 12/12 (20 dias; antes não conta)';
-  $('diagHint').textContent=week?'Meta da semana':'Meta do mês';
-  const hint=week?'Semana atual (dom–sáb)':'Mês atual · desde 12/12';
-  const elapsed=week?days.filter(k=>k<=today).length:Math.min(countedDaysInMonth(today.slice(0,7)),Math.max(0,(parseDate(today)-parseDate(START))/864e5+1));
-  const expected=week?elapsed/7*100:elapsed/countedDaysInMonth(today.slice(0,7))*100;
-  const goalLabel=week?'Meta da semana':'Meta do mês (12–31/12)';
+  $('periodLabel').textContent=day
+    ?'Hoje, '+fmtDate(today)+' · meta do dia × realizado do dia'
+    :week?'Semana de '+fmtDate(days[0])+' a '+fmtDate(days[6])+' (domingo a sábado) · consolidado da semana'
+    :'Mês de '+monthName+' · contando desde 12/12 (20 dias; antes não conta) · consolidado do mês';
+  $('diagHint').textContent=day?'Meta do dia':week?'Meta da semana':'Meta do mês';
+  const hint='Evolução diária desde 12/12 · arraste para o lado';
+  const elapsed=day?1:week?days.filter(k=>k<=today).length:Math.min(countedDaysInMonth(today.slice(0,7)),Math.max(0,(parseDate(today)-parseDate(START))/864e5+1));
+  const expected=day?100:week?elapsed/7*100:elapsed/countedDaysInMonth(today.slice(0,7))*100;
+  const goalLabel=day?'Meta do dia':week?'Meta da semana':'Meta do mês (12–31/12)';
+  const perLabel=day?'hoje':week?'na semana':'no mês';
   $('followersHint').textContent=hint;$('viewsHint').textContent=hint;$('postsHint').textContent=hint;
   const hs=D.historico_seguidores,hsRows=(hs?.serie||[]);
   const hsGain=hsRows.length?hsRows[hsRows.length-1].seguidores-hs.base:0;
   const avgF=hsGain/Math.max(1,(parseDate(hsRows[hsRows.length-1].data)-parseDate(hs.inicio))/864e5);
-  $('managementFollowers').innerHTML=mgCard('followers','COMUNIDADE','Seguidores',
-    '+'+fmt(real.followers)+' '+(week?'na semana':'no mês'),
-    `${goalLabel}: +${fmt(goal.followers)} · total ${fmt(D.perfil.seguidores)}<br>Desde 12/12: +${fmt(hsGain)} (${fmt(hs.base)} → ${fmt(D.perfil.seguidores)})`,
-    pct(real.followers,goal.followers),`Média de +${dec1(avgF)} novos/dia desde 12/12.`,true,expected);
-  $('managementViews').innerHTML=mgCard('views','ALCANCE','Visualizações',
-    fmt(real.views)+' views '+(week?'na semana':'no mês'),
-    `${goalLabel}: ${fmt(goal.views)} · contando desde 12/12<br>${D.totais.views_nao_seguidores_pct.toLocaleString('pt-BR')}% de não-seguidores · ${fmt(D.totais.visitas_perfil)} visitas ao perfil`,
-    pct(real.views,goal.views),'15/12: o Instagram ainda não fechou o dia.',true,expected);
-  $('managementPosts').innerHTML=mgCard('posts','CONSISTÊNCIA','Publicações',
-    fmt(real.posts)+' posts '+(week?'na semana':'no mês'),
-    `${goalLabel}: ${fmt(goal.posts)} · ~${dec1(GOALS.day.posts)}/dia · desde 12/12<br>Séries em 3 partes: 6h, 17h, 18h`,
-    pct(real.posts,goal.posts),'Ritmo de postagem sustenta o alcance.',true,expected);
-  $('managementVerdict').innerHTML=`<h3>Resumo</h3><p>${week?'Semana':'Mês'}: seguidores <strong>${pct(real.followers,goal.followers)}%</strong> da meta · views <strong>${pct(real.views,goal.views)}%</strong> · posts <strong>${pct(real.posts,goal.posts)}%</strong>. Gargalo: comentários (${fmt(D.totais.comentarios)} no período). Juliane Parte 1 subindo; Partes 2 e 3 hoje, 17h e 18h.</p>`;
+  const setCard=(id,html,p)=>{const el=$(id);el.innerHTML=html;
+    el.classList.remove('cond-card-good','cond-card-warn','cond-card-bad');
+    el.classList.add('cond-card-'+condClass(p,expected));};
+  setCard('managementFollowers',mgCard('followers','COMUNIDADE','Seguidores',
+    '+'+fmt(real.followers)+' '+perLabel,
+    `${goalLabel}: +${day?dec1(goal.followers):fmt(goal.followers)} · total ${fmt(D.perfil.seguidores)}<br>Desde 12/12: +${fmt(hsGain)} (${fmt(hs.base)} → ${fmt(D.perfil.seguidores)})`,
+    pct(real.followers,goal.followers),`Média de +${dec1(avgF)} novos/dia desde 12/12.`,true,expected),pct(real.followers,goal.followers));
+  const viewsToday=vals.views(today),viewsPending=day&&viewsToday===null;
+  setCard('managementViews',mgCard('views','ALCANCE','Visualizações',
+    viewsPending?'— views hoje':fmt(real.views)+' views '+perLabel,
+    `${goalLabel}: ${fmt(Math.round(goal.views))} · contando desde 12/12<br>${D.totais.views_nao_seguidores_pct.toLocaleString('pt-BR')}% de não-seguidores · ${fmt(D.totais.visitas_perfil)} visitas ao perfil`,
+    pct(real.views,goal.views),viewsPending?'Instagram ainda não fechou o dia.':'15/12: o Instagram ainda não fechou o dia.',!viewsPending,expected),pct(real.views,goal.views));
+  setCard('managementPosts',mgCard('posts','CONSISTÊNCIA','Publicações',
+    fmt(real.posts)+' posts '+perLabel,
+    `${goalLabel}: ${day?dec1(goal.posts):fmt(goal.posts)} · desde 12/12<br>Séries em 3 partes: 6h, 17h, 18h`,
+    pct(real.posts,goal.posts),'Ritmo de postagem sustenta o alcance.',true,expected),pct(real.posts,goal.posts));
+  $('managementVerdict').innerHTML=`<h3>Resumo</h3><p>${day?'Hoje':week?'Semana':'Mês'}: seguidores <strong class="cond-${condClass(pct(real.followers,goal.followers),expected)}">${pct(real.followers,goal.followers)}%</strong> da meta · views <strong class="cond-${condClass(pct(real.views,goal.views),expected)}">${viewsPending?'aguardando':pct(real.views,goal.views)+'%'}</strong> · posts <strong class="cond-${condClass(pct(real.posts,goal.posts),expected)}">${pct(real.posts,goal.posts)}%</strong>.</p>`;
   renderDailyCharts();
 }
 
 
+function timelineDays(){
+  const today=todaySP();
+  const lastData=[...(D.serie_diaria||[]).map(r=>r.data),...(D.historico_seguidores?.serie||[]).map(r=>r.data),today].sort().pop();
+  const ym=today.slice(0,7),monthEnd=ym+'-'+String(daysInMonth(ym)).padStart(2,'0');
+  const end=lastData>monthEnd?lastData:monthEnd;
+  const out=[];let d=parseDate(START);
+  while(key(d)<=end){out.push(key(d));d.setDate(d.getDate()+1)}
+  return out;
+}
+function goalDayFor(field,k){
+  const ym=k.slice(0,7),g=monthGoal(ym),cd=countedDaysInMonth(ym);
+  return g[field]/cd;
+}
 function dailyChart(elId,field,goalDay,opts){
-  const days=periodDays(),today=todaySP(),vals=dailyValues()[field];
-  const data=days.map(k=>({k,v:k<START?null:vals(k)}));
-  const max=Math.max(goalDay*1.6,...data.map(d=>d.v||0));
-  const month=mgPeriod==='month';
-  const W=month?980:700,H=216,baseY=166,topY=36,plotH=baseY-topY,colW=W/days.length,barW=month?18:52;
-  const y=v=>baseY-(v/max)*plotH,goalY=y(goalDay);
+  const days=timelineDays(),today=todaySP(),vals=dailyValues()[field];
+  const data=days.map(k=>({k,v:vals(k),goal:goalDayFor(field,k)}));
+  const max=Math.max(...data.map(d=>Math.max(d.v||0,d.goal*1.5)));
+  const colW=54,W=Math.max(360,days.length*colW+16),H=270,baseY=208,topY=42,plotH=baseY-topY,barW=34;
+  const y=v=>baseY-(v/max)*plotH;
   const dayNames=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  let svg=`<svg class="fd-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label} por dia">`;
-  svg+=`<defs><linearGradient id="grad-${field}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${opts.c1}"/><stop offset="1" stop-color="${opts.c2}"/></linearGradient>
-  <pattern id="stripes-${field}" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${opts.c2}"/><rect width="6" height="12" fill="${opts.c3}"/></pattern></defs>`;
+  const monthNames=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  let svg=`<svg class="fd-svg" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${opts.label} por dia, linha do tempo contínua">`;
+  svg+=`<defs><pattern id="stripes-${field}" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${opts.c2}"/><rect width="6" height="12" fill="${opts.c3}"/></pattern></defs>`;
   svg+=`<line x1="8" x2="${W-8}" y1="${baseY}" y2="${baseY}" stroke="#38325e" stroke-width="1"/>`;
+  // marcadores de mês + barras
   data.forEach((d,i)=>{
-    const cx=colW*i+colW/2,isToday=d.k===today,isFuture=d.k>today,before=d.k<START,isBase=field==='followers'&&d.k===START;
+    const cx=8+colW*i+colW/2,isToday=d.k===today,isBase=field==='followers'&&d.k===START;
+    if(d.k.slice(8)==='01'||i===0){
+      svg+=`<line x1="${8+colW*i}" x2="${8+colW*i}" y1="${topY-14}" y2="${baseY}" stroke="#4a5072" stroke-width="1" stroke-dasharray="2 5"/>`;
+      svg+=`<text x="${8+colW*i+4}" y="${topY-20}" font-size="11" font-weight="800" fill="#c5b9ff">${monthNames[Number(d.k.slice(5,7))-1]}/${d.k.slice(2,4)}</text>`;
+    }
     if(isBase){
       svg+=`<rect x="${cx-barW/2}" y="${baseY-6}" width="${barW}" height="6" rx="3" fill="#3a3f5e"/>`;
-      if(!month)svg+=`<text x="${cx}" y="${baseY-14}" text-anchor="middle">base</text>`;
+      svg+=`<text x="${cx}" y="${baseY-14}" text-anchor="middle" font-size="10">base</text>`;
     }else if(d.v!==null&&d.v!==undefined){
       const h=Math.max(4,baseY-y(d.v));
-      svg+=`<rect x="${cx-barW/2}" y="${baseY-h}" width="${barW}" height="${h}" rx="6" fill="${isToday?`url(#stripes-${field})`:`url(#grad-${field})`}"/>`;
-      svg+=`<text class="fd-val" x="${cx}" y="${baseY-h-8}" text-anchor="middle" ${month?'font-size="11"':''}>${opts.plus&&d.v>0?'+':''}${fmt(d.v)}</text>`;
+      const ratio=d.goal?d.v/d.goal:0;
+      const fill=isToday?`url(#stripes-${field})`:ratio>=1?'#3fae7c':ratio>=0.7?'#d99a3d':'#c94f63';
+      svg+=`<rect x="${cx-barW/2}" y="${baseY-h}" width="${barW}" height="${h}" rx="6" fill="${fill}"/>`;
+      svg+=`<text class="fd-val" x="${cx}" y="${baseY-h-8}" text-anchor="middle">${opts.plus&&d.v>0?'+':''}${fmt(d.v)}</text>`;
     }else{
       svg+=`<rect x="${cx-barW/2}" y="${baseY-5}" width="${barW}" height="5" rx="2.5" fill="none" stroke="#3a3f5e" stroke-dasharray="3 3"/>`;
     }
     const dow=dayNames[parseDate(d.k).getDay()];
-    if(month){
-      svg+=`<text x="${cx}" y="${baseY+20}" text-anchor="middle" font-size="11" ${isToday?'fill="#ffffff" font-weight="800"':''}>${Number(d.k.slice(8))}</text>`;
-      svg+=`<text x="${cx}" y="${baseY+36}" text-anchor="middle" font-size="9">${dow[0]}</text>`;
-    }else{
-      svg+=`<text x="${cx}" y="${baseY+22}" text-anchor="middle" ${isToday?'fill="#ffffff" font-weight="800"':''}>${dow} ${Number(d.k.slice(8))}</text>`;
-      if(isToday)svg+=`<text x="${cx}" y="${baseY+40}" text-anchor="middle">hoje</text>`;
-    }
+    svg+=`<text x="${cx}" y="${baseY+20}" text-anchor="middle" ${isToday?'fill="#ffffff" font-weight="800"':''}>${dow} ${Number(d.k.slice(8))}</text>`;
+    if(isToday)svg+=`<text x="${cx}" y="${baseY+38}" text-anchor="middle">hoje</text>`;
   });
-  svg+=`<line x1="8" x2="${W-8}" y1="${goalY}" y2="${goalY}" stroke="#ffd18a" stroke-width="2" stroke-dasharray="7 6"/>`;
-  svg+=`<text class="fd-goal-label" x="${W-10}" y="${goalY-8}" text-anchor="end">Meta: ~${dec1(goalDay)}/dia</text></svg>`;
-  const real=periodRealized()[field],goal=mgPeriod==='week'?GOALS.week[field]:GOALS.month[field];
+  // linha de meta diária (degraus por mês)
+  let path='';
+  data.forEach((d,i)=>{
+    const x1=8+colW*i,x2=x1+colW,gy=y(d.goal);
+    path+=(i===0?`M${x1},${gy}`:`L${x1},${gy}`)+`L${x2},${gy}`;
+  });
+  svg+=`<path d="${path}" fill="none" stroke="#ffd18a" stroke-width="2" stroke-dasharray="7 6"/>`;
+  svg+=`<text class="fd-goal-label" x="${W-10}" y="${y(data[data.length-1].goal)-8}" text-anchor="end">Meta: ~${dec1(goalDay)}/dia</text></svg>`;
+  const real=periodRealized()[field];
+  const goal=mgPeriod==='day'?GOALS.day[field]:mgPeriod==='week'?GOALS.week[field]:GOALS.month[field];
+  const p=pct(real,goal);
+  const elapsed=mgPeriod==='day'?1:mgPeriod==='week'?periodDays().filter(k=>k<=today).length/7:Math.min(1,Math.max(0,(parseDate(today)-parseDate(START))/864e5+1)/countedDaysInMonth(today.slice(0,7)));
+  const cond=condClass(p,elapsed*100);
+  const perLabel=mgPeriod==='day'?'Hoje':mgPeriod==='week'?'Na semana':'No mês';
+  const goalFmt=mgPeriod==='day'?dec1(goal):fmt(Math.round(goal));
   $(elId).innerHTML=`
    <div class="fd-stats">
-    <div class="fd-stat"><small>${mgPeriod==='week'?'Na semana':'No mês'}</small><strong>${opts.plus?'+':''}${fmt(real)}</strong><em>de ${opts.plus?'+':''}${fmt(goal)} da meta</em></div>
+    <div class="fd-stat"><small>${perLabel}</small><strong>${opts.plus?'+':''}${fmt(real)}</strong><em>de ${opts.plus?'+':''}${goalFmt} da meta</em></div>
     <div class="fd-stat"><small>Meta diária</small><strong>~${dec1(goalDay)}</strong><em>por dia</em></div>
-    <div class="fd-stat"><small>Progresso</small><strong>${pct(real,goal)}%</strong><em>da meta ${mgPeriod==='week'?'semanal':'mensal'}</em></div>
-   </div>${svg}
-   <div class="fd-goal" style="margin-top:10px">Meta ${mgPeriod==='week'?'semana':'mês'} <strong>${opts.plus?'+':''}${fmt(real)} / ${opts.plus?'+':''}${fmt(goal)}</strong> · ${pct(real,goal)}%${bar(pct(real,goal),opts.bar)}</div>`;
+    <div class="fd-stat"><small>Progresso</small><strong class="cond-${cond}">${p}%</strong><em>da meta ${mgPeriod==='day'?'do dia':mgPeriod==='week'?'semanal':'mensal'}</em></div>
+   </div>
+   <div class="tl-scroll" data-timeline="${field}">${svg}</div>
+   <div class="fd-goal" style="margin-top:8px">Meta ${mgPeriod==='day'?'do dia':mgPeriod==='week'?'semana':'mês'} <strong>${opts.plus?'+':''}${fmt(real)} / ${opts.plus?'+':''}${goalFmt}</strong> · <strong class="cond-${cond}">${p}%</strong>${bar(p,cond==='good'?'linear-gradient(90deg,#3fae7c,#65e0aa)':cond==='warn'?'linear-gradient(90deg,#d99a3d,#ffc879)':'linear-gradient(90deg,#c94f63,#ff8fa3)')}</div>`;
+  // começa rolado para os dias recentes (hoje visível, com contexto à esquerda)
+  const sc=$(elId).querySelector('.tl-scroll');
+  if(sc){const todayIdx=days.indexOf(today);
+    sc.scrollLeft=Math.max(0,8+colW*todayIdx-sc.clientWidth*0.55);}
 }
 function renderDailyCharts(){
-  dailyChart('followersDaily','followers',GOALS.day.followers,{label:'Novos seguidores',plus:true,c1:'#b79cff',c2:'#7c5ce0',c3:'#5b479e',bar:'linear-gradient(90deg,#9b82ff,#d08be0)'});
-  dailyChart('viewsDaily','views',GOALS.day.views,{label:'Visualizações',plus:false,c1:'#8de6ef',c2:'#2f9db8',c3:'#1f6d84',bar:'linear-gradient(90deg,#51c6db,#8de6ef)'});
-  dailyChart('postsDaily','posts',GOALS.day.posts,{label:'Publicações',plus:false,c1:'#9de8bf',c2:'#3fae7c',c3:'#2a7a56',bar:'linear-gradient(90deg,#50c994,#9de8bf)'});
+  dailyChart('followersDaily','followers',GOALS.day.followers,{label:'Novos seguidores',plus:true,c1:'#b79cff',c2:'#7c5ce0',c3:'#5b479e'});
+  dailyChart('viewsDaily','views',GOALS.day.views,{label:'Visualizações',plus:false,c1:'#8de6ef',c2:'#2f9db8',c3:'#1f6d84'});
+  dailyChart('postsDaily','posts',GOALS.day.posts,{label:'Publicações',plus:false,c1:'#9de8bf',c2:'#3fae7c',c3:'#2a7a56'});
 }
 
 
@@ -604,23 +663,6 @@ function renderHeatmaps(){
     footerMain:`Média realizada: ${pDays?dec1(pTotal/pDays):0} posts/dia`,
     footerSub:`Meta média: ~${dec1(daily.posts)}/dia · Desde 12/12: ${fmt(pTotal)} / ${fmt(g.posts)}`,
     footerPct:pct(pTotal,g.posts)+'%'});
-  renderMonthlyEvolution();
-}
-function evolutionBars(elId,items,color,note){
-  const max=Math.max(1,...items.map(i=>i.value||0));
-  $(elId).innerHTML=`<div class="evolution-bars">${items.map(i=>`
-    <div class="evolution-col"><strong>${i.value===null?'—':fmt(i.value)}</strong>
-    <div class="evolution-track"><i style="height:${i.value?Math.max(4,i.value/max*100):0}%;background:${color}"></i></div>
-    <span>${i.label}</span><small>${i.sub||''}</small></div>`).join('')}</div>
-    ${note?`<p class="monthly-evolution-note">${note}</p>`:''}`;
-}
-function renderMonthlyEvolution(){
-  const months=monthsOf().filter(m=>m.ym>=START.slice(0,7));
-  evolutionBars('monthlyViewsEvolution',
-    months.map(m=>{const rows=m.rows.filter(r=>r.data>=START);
-      const real=sum(rows,'views'),days=rows.filter(r=>r.views!==null).length;
-      return{label:m.label.split(' de ')[0],value:real,sub:'desde 12/12 · média '+fmt(Math.round(real/Math.max(1,days)))+'/dia'}}),
-    'linear-gradient(180deg,#8de6ef,#2f9db8)','');
 }
 
 /* ---------- Ranking ---------- */
@@ -696,20 +738,34 @@ async function installPWA(){
   if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null;return}
   alert('Para instalar: abra este endereço no Chrome do Android, toque no menu ⋮ e escolha "Instalar aplicativo" (ou "Adicionar à tela inicial").');
 }
+async function fetchFresh(){
+  const bust='?v='+Date.now();
+  const[d,v]=await Promise.all([
+    fetch('dados.json'+bust,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
+    fetch('videos.json'+bust,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]);
+  D=d;V=v;
+  applyGoals();renderHeader();renderManagement();renderGoalsPanel();renderHeatmaps();renderRanking();renderVideos();
+}
 async function loadData(){
-  try{
-    const[d,v]=await Promise.all([
-      fetch('dados.json',{cache:'no-store'}).then(r=>r.json()),
-      fetch('videos.json',{cache:'no-store'}).then(r=>r.json())]);
-    D=d;V=v;
-    applyGoals();renderHeader();renderManagement();renderGoalsPanel();renderHeatmaps();renderRanking();renderVideos();
-  }catch(e){
+  try{await fetchFresh();}
+  catch(e){
     $('connectionStatus').textContent='Não foi possível carregar os dados';
     $('connectionStatus').className='status warn';
     $('updatedAt').textContent='Verifique a conexão e toque em Atualizar agora.';
   }
 }
-function syncNow(){loadData()}
+async function syncNow(){
+  const btn=$('syncBtn'),note=$('syncNote');
+  btn.disabled=true;const old=btn.textContent;btn.textContent='↻ Atualizando…';
+  if(note)note.textContent='Buscando a versão mais recente dos dados…';
+  try{
+    await fetchFresh();
+    const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    if(note)note.textContent='✓ Atualizado às '+now+' · números da coleta do Bambu de '+fmtDateTime(D.atualizado_em)+' (coleta diária às 21h).';
+  }catch(e){
+    if(note)note.textContent='Não consegui atualizar agora. Verifique a conexão e tente de novo.';
+  }finally{btn.disabled=false;btn.textContent=old;}
+}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 loadData();
 
