@@ -243,6 +243,8 @@
 .mg-chart{padding:14px 16px 6px}
 .mg-scroll svg{height:248px;width:auto;max-width:none}
 @media(max-width:650px){.mg-scroll svg{height:238px}}
+
+.camp-table{width:100%;border-collapse:collapse;font-size:12px}.camp-table th{padding:10px 8px;text-align:right;background:#1c2238;color:#aeb6d1;font-size:9px;letter-spacing:.5px;text-transform:uppercase}.camp-table th:first-child,.camp-table td:first-child{text-align:left}.camp-table td{padding:12px 8px;border-top:1px solid #292f49;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.camp-table td:first-child{font-weight:900}.camp-pts{color:#f0cc75;font-size:16px}.camp-duel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:14px;border:1px solid #343958;border-radius:14px;background:linear-gradient(145deg,#1d203a,#14172a);margin-bottom:10px}.camp-side{min-width:0}.camp-side.right{text-align:right}.camp-side small{display:block;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:.7px;text-transform:uppercase}.camp-side b{display:block;font-size:12px;margin:4px 0;overflow-wrap:anywhere}.camp-side strong{font-size:20px;font-variant-numeric:tabular-nums}.camp-side span{display:block;color:var(--muted);font-size:10px;margin-top:2px}.camp-side.win strong{color:var(--green)}.camp-vs{font-weight:900;color:#f0cc75;font-size:12px;text-align:center}.camp-vs small{display:block;color:var(--muted);font-weight:700;font-size:9px;margin-top:3px}
 </style>
 </head>
 <body><main class="wrap">
@@ -250,7 +252,7 @@
 <section class="hero"><div class="eyebrow">Acompanhamento sem interrupções</div><h1>Metas Universo IA<span class="badge-reserva">INSIGHTS</span></h1></section>
 <div class="statusline"><span class="status warn" id="connectionStatus">Carregando insights…</span><span class="sub" id="updatedAt">Aguardando dados</span></div>
 <div class="actions"><button class="btn primary" id="syncBtn" onclick="syncNow()">↻ Atualizar agora</button><button class="btn" id="installBtn" onclick="installPWA()">⇩ Instalar aplicativo</button></div><p id="syncNote">Números da última coleta do Bambu (diária às 21h). O botão busca a versão mais recente publicada.</p>
-<nav class="tabs" aria-label="Seções do painel"><button class="tab active" data-tab="management" onclick="showTab('management')">✦ Análise gerencial</button><button class="tab" data-tab="charts" onclick="showTab('charts')">◈ Dashboards</button><button class="tab" data-tab="ranking" onclick="showTab('ranking')">🏆 Ranking dos Posts</button><button class="tab" data-tab="videos" onclick="showTab('videos')">🎬 Vídeos Novos</button><button class="tab" data-tab="settings" onclick="showTab('settings')">⚙ Configuração</button></nav>
+<nav class="tabs" aria-label="Seções do painel"><button class="tab active" data-tab="management" onclick="showTab('management')">✦ Análise gerencial</button><button class="tab" data-tab="charts" onclick="showTab('charts')">◈ Dashboards</button><button class="tab" data-tab="ranking" onclick="showTab('ranking')">🏆 Ranking dos Posts</button><button class="tab" data-tab="videos" onclick="showTab('videos')">🎬 Vídeos Novos</button><button class="tab" data-tab="campeonato" onclick="showTab('campeonato')">🏆 Campeonato</button><button class="tab" data-tab="settings" onclick="showTab('settings')">⚙ Configuração</button></nav>
 
 <section id="managementTab">
 <p class="period-caption">Ver período</p>
@@ -286,6 +288,7 @@
 <p>Desempenho de cada parte das séries.</p></div>
 <div id="videosList"></div>
 </section>
+<section id="campeonatoTab" hidden><div class="ranking-hero"><div class="eyebrow">DISPUTA DIÁRIA · 3 VÍDEOS DE CADA UM</div><h2>🏆 Campeonato Bambu × Fábrica</h2><p>Vitória no duelo = 3 pontos · empate = 1 · derrota = 0. Desempate: views, curtidas, comentários.</p></div><div id="campeonato"></div></section>
 <section id="settingsTab" hidden><div class="management-hero"><div class="eyebrow">CONFIGURAÇÃO</div><h2>Metas e sugestões</h2><p>Dezembro conta só desde 12/12 (20 dias). Janeiro em diante: mês cheio.</p></div>
 <section class="panel goals-panel" id="goalsPanel">
  <div class="monthly-goals-head"><div><div class="eyebrow">PLANEJAMENTO · METAS PERSONALIZADAS</div><h3>Metas por mês</h3><p class="sub">Dezembro: meta do período 12–31/12 (20 dias). A semana deriva da meta mensal.</p></div>
@@ -793,9 +796,41 @@ function renderVideos(){
     </section>`}).join('')||'<section class="panel"><p class="sub">Nenhuma série registrada ainda.</p></section>';
 }
 
+
+/* ---------- Campeonato Bambu x Fábrica ---------- */
+function renderCampeonato(){
+  const el=$('campeonato');if(!el)return;
+  const disp=(D&&D.disputa)||{};const rodadas=disp.rodadas||[];
+  const T={bambu:{nome:'🎋 Bambu',pts:0,v:0,e:0,d:0,views:0,curtidas:0,comentarios:0},
+           fabrica:{nome:'🏭 Fábrica',pts:0,v:0,e:0,d:0,views:0,curtidas:0,comentarios:0}};
+  const vencedor=du=>{if(!du.bambu||!du.fabrica)return null;
+    if(du.bambu.views>du.fabrica.views)return 'bambu';
+    if(du.fabrica.views>du.bambu.views)return 'fabrica';return 'empate'};
+  rodadas.forEach(r=>(r.duelos||[]).forEach(du=>{
+    if(du.status!=='encerrado')return;const w=vencedor(du);if(!w)return;
+    ['bambu','fabrica'].forEach(k=>{T[k].views+=du[k].views||0;T[k].curtidas+=du[k].curtidas||0;T[k].comentarios+=du[k].comentarios||0});
+    if(w==='empate'){T.bambu.pts+=1;T.fabrica.pts+=1;T.bambu.e++;T.fabrica.e++}
+    else{const l=w==='bambu'?'fabrica':'bambu';T[w].pts+=3;T[w].v++;T[l].d++}
+  }));
+  const ordem=Object.values(T).sort((a,b)=>b.pts-a.pts||b.views-a.views||b.curtidas-a.curtidas||b.comentarios-a.comentarios);
+  const lado=(k,du,align)=>{const v=du[k];const w=du.status==='encerrado'?vencedor(du):null;
+    if(!v)return `<div class="camp-side ${align}"><small>${k==='bambu'?'🎋 Bambu':'🏭 Fábrica'}</small><b>Aguardando vídeo</b><strong>—</strong></div>`;
+    return `<div class="camp-side ${align} ${w===k?'win':''}"><small>${k==='bambu'?'🎋 Bambu':'🏭 Fábrica'}${w===k?' · venceu':''}</small><b>${v.link?`<a class="league-link" href="${v.link}" target="_blank" rel="noopener">${esc(v.titulo)}</a>`:esc(v.titulo)}</b><strong>${fmt(v.views)}</strong><span>views · ❤️ ${fmt(v.curtidas)} · 💬 ${fmt(v.comentarios)}</span></div>`};
+  const rodadaHtml=r=>`<div class="section"><h2>Rodada ${fmtDate(r.data)}</h2><span class="hint">${esc(r.status||'')}</span></div>`+
+    (r.duelos||[]).map(du=>`<div class="camp-duel">${lado('bambu',du,'')}<div class="camp-vs">×<small>Duelo ${du.ordem}${du.status!=='encerrado'?' · aguardando':''}</small></div>${lado('fabrica',du,'right')}</div>`).join('');
+  const atual=rodadas[rodadas.length-1];
+  const anteriores=rodadas.slice(0,-1).reverse();
+  el.innerHTML=`<section class="panel"><div class="section" style="margin-top:0"><h2>Classificação</h2><span class="hint">Atualizado ${disp.atualizado_em?fmtDateTime(disp.atualizado_em):''}</span></div>
+    <div class="league-wrap"><table class="camp-table"><thead><tr><th>Time</th><th>Pts</th><th>V</th><th>E</th><th>D</th><th>Views</th><th>❤️</th><th>💬</th></tr></thead>
+    <tbody>${ordem.map((t,i)=>`<tr><td>${i===0?'🥇 ':''}${t.nome}</td><td class="camp-pts">${t.pts}</td><td>${t.v}</td><td>${t.e}</td><td>${t.d}</td><td>${fmt(t.views)}</td><td>${fmt(t.curtidas)}</td><td>${fmt(t.comentarios)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="league-note">Pontos só dos duelos encerrados (comparados às 21:30 pelas views).</p></section>`+
+    (atual?rodadaHtml(atual):'<p class="sub">Nenhuma rodada ainda.</p>')+
+    (anteriores.length?'<div class="section"><h2>Rodadas anteriores</h2></div>'+anteriores.map(rodadaHtml).join(''):'');
+}
+
 /* ---------- Navegação / instalação / carga ---------- */
 function showTab(name){
-  ['management','charts','ranking','videos','settings'].forEach(t=>{
+  ['management','charts','ranking','videos','campeonato','settings'].forEach(t=>{
     const el=$(t+'Tab');if(el)el.hidden=t!==name;});
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
   window.scrollTo({top:0,behavior:'smooth'});
@@ -812,7 +847,7 @@ async function fetchFresh(){
     fetch('dados.json'+bust,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
     fetch('videos.json'+bust,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})]);
   D=d;V=v;
-  applyGoals();renderHeader();renderManagement();renderGoalsPanel();renderHeatmaps();renderRanking();renderVideos();
+  applyGoals();renderHeader();renderManagement();renderGoalsPanel();renderHeatmaps();renderRanking();renderVideos();renderCampeonato();
 }
 async function loadData(){
   try{await fetchFresh();}
