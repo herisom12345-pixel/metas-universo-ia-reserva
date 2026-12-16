@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Metas Universo IA · Reserva",
+  "short_name": "Metas IA Reserva",
+  "description": "Aplicativo reserva do painel de metas do Instagram Universo IA, com desempenho dos vídeos novos das séries.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#07060f",
+  "theme_color": "#0b0820",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
