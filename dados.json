@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-16T00:50:00-03:00",
+ "atualizado_em": "2026-12-16T00:56:00-03:00",
  "fuso": "America/Sao_Paulo",
  "fonte": "Instagram (coletado pelo Bambu)",
  "perfil": {
@@ -12,7 +12,7 @@
  "periodo": {
   "inicio": "2026-11-15",
   "fim": "2026-12-14",
-  "nota": "Período mais recente fechado que o Instagram entregou na coleta; 15/12 entra na próxima atualização."
+  "nota": "Último dia fechado: 14/12. Views de 15/12 ainda não fecharam na API."
  },
  "totais": {
   "views": 2918,
@@ -53,92 +53,128 @@
   {
    "data": "2026-11-27",
    "views": 279,
-   "publicacoes_feed": 3
+   "publicacoes_feed": 3,
+   "interacoes": 36,
+   "visitas_perfil": 17
   },
   {
    "data": "2026-11-28",
    "views": 205,
-   "publicacoes_feed": 2
+   "publicacoes_feed": 2,
+   "interacoes": 6,
+   "visitas_perfil": 31
   },
   {
    "data": "2026-11-29",
    "views": 32,
-   "publicacoes_feed": 1
+   "publicacoes_feed": 1,
+   "interacoes": 1,
+   "visitas_perfil": 11
   },
   {
    "data": "2026-11-30",
    "views": 10,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 1,
+   "visitas_perfil": 2
   },
   {
    "data": "2026-12-01",
    "views": 2,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 2
   },
   {
    "data": "2026-12-02",
    "views": 3,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 0
   },
   {
    "data": "2026-12-03",
    "views": 0,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 1
   },
   {
    "data": "2026-12-04",
    "views": 0,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 1
   },
   {
    "data": "2026-12-05",
    "views": 0,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 0
   },
   {
    "data": "2026-12-06",
    "views": 0,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 0
   },
   {
    "data": "2026-12-07",
    "views": 0,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 3
   },
   {
    "data": "2026-12-08",
    "views": 0,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 4
   },
   {
    "data": "2026-12-09",
    "views": 6,
-   "publicacoes_feed": 0
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 2
   },
   {
    "data": "2026-12-10",
    "views": 508,
-   "publicacoes_feed": 3
+   "publicacoes_feed": 3,
+   "interacoes": 27,
+   "visitas_perfil": 17
   },
   {
    "data": "2026-12-11",
    "views": 300,
-   "publicacoes_feed": 3
+   "publicacoes_feed": 3,
+   "interacoes": 17,
+   "visitas_perfil": 7
   },
   {
    "data": "2026-12-12",
    "views": 681,
-   "publicacoes_feed": 2
+   "publicacoes_feed": 2,
+   "interacoes": 20,
+   "visitas_perfil": 14
   },
   {
    "data": "2026-12-13",
    "views": 430,
-   "publicacoes_feed": 6
+   "publicacoes_feed": 6,
+   "interacoes": 19,
+   "visitas_perfil": 7
   },
   {
    "data": "2026-12-14",
    "views": 462,
-   "publicacoes_feed": 3
+   "publicacoes_feed": 3,
+   "interacoes": 33,
+   "visitas_perfil": 26
   },
   {
    "data": "2026-12-15",
@@ -250,7 +286,7 @@
    "titulo": "Juliane Koepcke — Parte 1",
    "link": "https://www.instagram.com/reel/Dg_kVxVwg4P/",
    "postado_em": "2026-12-15T23:49:32-03:00",
-   "views": 112,
+   "views": 115,
    "curtidas": 1,
    "comentarios": 0,
    "compartilhamentos": 0,
