@@ -17,7 +17,7 @@ https://herisom12345-pixel.github.io/metas-universo-ia-reserva/
 Também há um ZIP com todos os arquivos para baixar e guardar.
 
 ## Arquivos
-- `index.html` — o aplicativo (Visão geral/Metas, Dashboards, Ranking, Vídeos Novos).
+- `index.html` — o aplicativo, com o mesmo layout e indicadores do painel original (Análise gerencial, Tabelas, Dashboards com mapas de calor, Ranking dos Posts) mais a aba Vídeos Novos, sem Ordens da Fábrica nem Configuração do robô.
 - `dados.json` — insights reais: perfil, totais do período, metas e progresso, série diária e ranking.
   Campo `atualizado_em` mostra quando o Bambu coletou; fuso America/Sao_Paulo.
 - `videos.json` — desempenho das séries de vídeos novos, parte a parte.
