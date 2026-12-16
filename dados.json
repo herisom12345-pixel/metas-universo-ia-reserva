@@ -1,343 +1,350 @@
 {
-  "atualizado_em": "2026-12-16T01:08:34-03:00",
-  "fuso": "America/Sao_Paulo",
-  "fonte": "Instagram (coletado pelo Bambu)",
-  "perfil": {
-    "username": "@universo___ai",
-    "nome": "Universo.IA",
+ "atualizado_em": "2026-12-16T01:16:36-03:00",
+ "fuso": "America/Sao_Paulo",
+ "fonte": "Instagram (coletado pelo Bambu)",
+ "perfil": {
+  "username": "@universo___ai",
+  "nome": "Universo.IA",
+  "seguidores": 69,
+  "seguindo": 204,
+  "publicacoes": 27
+ },
+ "historico_seguidores": {
+  "inicio": "2026-12-12",
+  "base": 39,
+  "nota": "Contagem a partir de 12/12/2026, base de 39 seguidores (correção do Herison). Um registro por dia: total no fim do dia; novos = diferença para o dia anterior.",
+  "serie": [
+   {
+    "data": "2026-12-12",
+    "seguidores": 39,
+    "novos_no_dia": null,
+    "base": true
+   },
+   {
+    "data": "2026-12-13",
+    "seguidores": 59,
+    "novos_no_dia": 20
+   },
+   {
+    "data": "2026-12-14",
+    "seguidores": 64,
+    "novos_no_dia": 5
+   },
+   {
+    "data": "2026-12-15",
+    "seguidores": 68,
+    "novos_no_dia": 4
+   },
+   {
+    "data": "2026-12-16",
     "seguidores": 69,
-    "seguindo": 204,
-    "publicacoes": 27
+    "novos_no_dia": 1,
+    "parcial": true
+   }
+  ]
+ },
+ "periodo": {
+  "inicio": "2026-11-15",
+  "fim": "2026-12-14",
+  "nota": "Último dia fechado: 14/12. Views de 15/12 ainda não fecharam na API."
+ },
+ "totais": {
+  "views": 2918,
+  "viewers": 2174,
+  "interacoes": 156,
+  "curtidas": 133,
+  "comentarios": 0,
+  "compartilhamentos": 12,
+  "salvos": 2,
+  "reposts": 1,
+  "visitas_perfil": 145,
+  "views_nao_seguidores_pct": 90.5,
+  "reels_views": 2780,
+  "stories_views": 120,
+  "posts_views": 18
+ },
+ "metas": {
+  "semana": {
+   "seguidores_meta": 10,
+   "views_meta": 3500,
+   "views_realizado_periodo": 462,
+   "nota_views": "Views de 14/12 (último dia fechado da semana atual na coleta)."
   },
-  "historico_seguidores": {
-    "inicio": "2026-12-12",
-    "base": 39,
-    "nota": "Contagem a partir de 12/12/2026, base de 39 seguidores (correção do Herison). Um registro por dia: total no fim do dia; novos = diferença para o dia anterior.",
-    "serie": [
-      {
-        "data": "2026-12-12",
-        "seguidores": 39,
-        "novos_no_dia": null,
-        "base": true
-      },
-      {
-        "data": "2026-12-13",
-        "seguidores": 59,
-        "novos_no_dia": 20
-      },
-      {
-        "data": "2026-12-14",
-        "seguidores": 64,
-        "novos_no_dia": 5
-      },
-      {
-        "data": "2026-12-15",
-        "seguidores": 68,
-        "novos_no_dia": 4
-      },
-      {
-        "data": "2026-12-16",
-        "seguidores": 69,
-        "novos_no_dia": 1,
-        "parcial": true
-      }
-    ]
+  "mes": {
+   "seguidores_meta": 40,
+   "views_meta": 15000,
+   "views_realizado": 3037,
+   "publicacoes_meta": 90,
+   "publicacoes_realizado": 17,
+   "nota": "Views e publicações do mês conforme o painel original em 16/12/2026 às 00:40."
   },
-  "periodo": {
-    "inicio": "2026-11-15",
-    "fim": "2026-12-14",
-    "nota": "Último dia fechado: 14/12. Views de 15/12 ainda não fecharam na API."
+  "dia": {
+   "publicacoes_meta": 3,
+   "publicacoes_15_12": 4
+  }
+ },
+ "serie_diaria": [
+  {
+   "data": "2026-11-27",
+   "views": 279,
+   "publicacoes_feed": 3,
+   "interacoes": 36,
+   "visitas_perfil": 17
   },
-  "totais": {
-    "views": 2918,
-    "viewers": 2174,
-    "interacoes": 156,
-    "curtidas": 133,
-    "comentarios": 0,
-    "compartilhamentos": 12,
-    "salvos": 2,
-    "reposts": 1,
-    "visitas_perfil": 145,
-    "views_nao_seguidores_pct": 90.5,
-    "reels_views": 2780,
-    "stories_views": 120,
-    "posts_views": 18
+  {
+   "data": "2026-11-28",
+   "views": 205,
+   "publicacoes_feed": 2,
+   "interacoes": 6,
+   "visitas_perfil": 31
   },
-  "metas": {
-    "semana": {
-      "seguidores_meta": 10,
-      "views_meta": 3500,
-      "views_realizado_periodo": 462,
-      "nota_views": "Views de 14/12 (último dia fechado da semana atual na coleta)."
-    },
-    "mes": {
-      "seguidores_meta": 40,
-      "views_meta": 15000,
-      "views_realizado": 3037,
-      "publicacoes_meta": 90,
-      "publicacoes_realizado": 17,
-      "nota": "Views e publicações do mês conforme o painel original em 16/12/2026 às 00:40."
-    },
-    "dia": {
-      "publicacoes_meta": 3,
-      "publicacoes_15_12": 4
-    }
+  {
+   "data": "2026-11-29",
+   "views": 32,
+   "publicacoes_feed": 1,
+   "interacoes": 1,
+   "visitas_perfil": 11
   },
-  "serie_diaria": [
-    {
-      "data": "2026-11-27",
-      "views": 279,
-      "publicacoes_feed": 3,
-      "interacoes": 36,
-      "visitas_perfil": 17
-    },
-    {
-      "data": "2026-11-28",
-      "views": 205,
-      "publicacoes_feed": 2,
-      "interacoes": 6,
-      "visitas_perfil": 31
-    },
-    {
-      "data": "2026-11-29",
-      "views": 32,
-      "publicacoes_feed": 1,
-      "interacoes": 1,
-      "visitas_perfil": 11
-    },
-    {
-      "data": "2026-11-30",
-      "views": 10,
-      "publicacoes_feed": 0,
-      "interacoes": 1,
-      "visitas_perfil": 2
-    },
-    {
-      "data": "2026-12-01",
-      "views": 2,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 2
-    },
-    {
-      "data": "2026-12-02",
-      "views": 3,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 0
-    },
-    {
-      "data": "2026-12-03",
-      "views": 0,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 1
-    },
-    {
-      "data": "2026-12-04",
-      "views": 0,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 1
-    },
-    {
-      "data": "2026-12-05",
-      "views": 0,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 0
-    },
-    {
-      "data": "2026-12-06",
-      "views": 0,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 0
-    },
-    {
-      "data": "2026-12-07",
-      "views": 0,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 3
-    },
-    {
-      "data": "2026-12-08",
-      "views": 0,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 4
-    },
-    {
-      "data": "2026-12-09",
-      "views": 6,
-      "publicacoes_feed": 0,
-      "interacoes": 0,
-      "visitas_perfil": 2
-    },
-    {
-      "data": "2026-12-10",
-      "views": 508,
-      "publicacoes_feed": 3,
-      "interacoes": 27,
-      "visitas_perfil": 17
-    },
-    {
-      "data": "2026-12-11",
-      "views": 300,
-      "publicacoes_feed": 3,
-      "interacoes": 17,
-      "visitas_perfil": 7
-    },
-    {
-      "data": "2026-12-12",
-      "views": 681,
-      "publicacoes_feed": 2,
-      "interacoes": 20,
-      "visitas_perfil": 14
-    },
-    {
-      "data": "2026-12-13",
-      "views": 430,
-      "publicacoes_feed": 6,
-      "interacoes": 19,
-      "visitas_perfil": 7
-    },
-    {
-      "data": "2026-12-14",
-      "views": 462,
-      "publicacoes_feed": 3,
-      "interacoes": 33,
-      "visitas_perfil": 26
-    },
-    {
-      "data": "2026-12-15",
-      "views": null,
-      "publicacoes_feed": 4
-    }
-  ],
-  "ranking": [
-    {
-      "titulo": "Martin Strel nadou o rio Amazonas",
-      "link": "https://www.instagram.com/reel/Dg7lTB2hAIV/",
-      "postado_em": "2026-12-14T12:21:27-03:00",
-      "views": 197,
-      "curtidas": 7,
-      "comentarios": 0,
-      "compartilhamentos": 11,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Você sabia? Combinações do xadrez",
-      "link": "https://www.instagram.com/reel/Dg_DSBFg2p0/",
-      "postado_em": "2026-12-15T19:00:37-03:00",
-      "views": 150,
-      "curtidas": 8,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Reel Universo.IA",
-      "link": "https://www.instagram.com/reel/Dg9w4P-hhJG/",
-      "postado_em": "2026-12-15T07:00:44-03:00",
-      "views": 147,
-      "curtidas": 4,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Reel Universo.IA",
-      "link": "https://www.instagram.com/reel/Dg4J3sByfgN/",
-      "postado_em": "2026-12-13T02:43:28-03:00",
-      "views": 146,
-      "curtidas": 5,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Reel Universo.IA",
-      "link": "https://www.instagram.com/reel/Dg5Cwi2zWNI/",
-      "postado_em": "2026-12-13T11:00:32-03:00",
-      "views": 143,
-      "curtidas": 4,
-      "comentarios": 0,
-      "compartilhamentos": 1,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Reel Universo.IA",
-      "link": "https://www.instagram.com/reel/Dg5AeD4zGCT/",
-      "postado_em": "2026-12-13T10:40:34-03:00",
-      "views": 140,
-      "curtidas": 4,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Reel Universo.IA",
-      "link": "https://www.instagram.com/reel/Dg7nqGiBEaK/",
-      "postado_em": "2026-12-14T12:21:37-03:00",
-      "views": 131,
-      "curtidas": 2,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Reel Universo.IA",
-      "link": "https://www.instagram.com/reel/Dg-TNyIpHV4/",
-      "postado_em": "2026-12-15T12:00:35-03:00",
-      "views": 131,
-      "curtidas": 2,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Reel Universo.IA",
-      "link": "https://www.instagram.com/reel/Dg5Boj2KMS7/",
-      "postado_em": "2026-12-13T10:50:53-03:00",
-      "views": 128,
-      "curtidas": 3,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 0
-    },
-    {
-      "titulo": "Juliane Koepcke — Parte 1",
-      "link": "https://www.instagram.com/reel/Dg_kVxVwg4P/",
-      "postado_em": "2026-12-15T23:49:32-03:00",
-      "views": 115,
-      "curtidas": 1,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 1
-    },
-    {
-      "titulo": "Reel Universo.IA",
-      "link": "https://www.instagram.com/reel/Dg7maNvhs_o/",
-      "postado_em": "2026-12-14T10:50:34-03:00",
-      "views": 91,
-      "curtidas": 2,
-      "comentarios": 0,
-      "compartilhamentos": 0,
-      "salvos": 0,
-      "seguidores": 0
-    }
-  ],
-  "mediana_views_historica": 141
+  {
+   "data": "2026-11-30",
+   "views": 10,
+   "publicacoes_feed": 0,
+   "interacoes": 1,
+   "visitas_perfil": 2
+  },
+  {
+   "data": "2026-12-01",
+   "views": 2,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 2
+  },
+  {
+   "data": "2026-12-02",
+   "views": 3,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 0
+  },
+  {
+   "data": "2026-12-03",
+   "views": 0,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 1
+  },
+  {
+   "data": "2026-12-04",
+   "views": 0,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 1
+  },
+  {
+   "data": "2026-12-05",
+   "views": 0,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 0
+  },
+  {
+   "data": "2026-12-06",
+   "views": 0,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 0
+  },
+  {
+   "data": "2026-12-07",
+   "views": 0,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 3
+  },
+  {
+   "data": "2026-12-08",
+   "views": 0,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 4
+  },
+  {
+   "data": "2026-12-09",
+   "views": 6,
+   "publicacoes_feed": 0,
+   "interacoes": 0,
+   "visitas_perfil": 2
+  },
+  {
+   "data": "2026-12-10",
+   "views": 508,
+   "publicacoes_feed": 3,
+   "interacoes": 27,
+   "visitas_perfil": 17
+  },
+  {
+   "data": "2026-12-11",
+   "views": 300,
+   "publicacoes_feed": 3,
+   "interacoes": 17,
+   "visitas_perfil": 7
+  },
+  {
+   "data": "2026-12-12",
+   "views": 681,
+   "publicacoes_feed": 2,
+   "interacoes": 20,
+   "visitas_perfil": 14
+  },
+  {
+   "data": "2026-12-13",
+   "views": 430,
+   "publicacoes_feed": 6,
+   "interacoes": 19,
+   "visitas_perfil": 7
+  },
+  {
+   "data": "2026-12-14",
+   "views": 462,
+   "publicacoes_feed": 3,
+   "interacoes": 33,
+   "visitas_perfil": 26
+  },
+  {
+   "data": "2026-12-15",
+   "views": null,
+   "publicacoes_feed": 4
+  }
+ ],
+ "ranking": [
+  {
+   "titulo": "Martin Strel nadou o rio Amazonas",
+   "link": "https://www.instagram.com/reel/Dg7lTB2hAIV/",
+   "postado_em": "2026-12-14T12:21:27-03:00",
+   "views": 197,
+   "curtidas": 7,
+   "comentarios": 0,
+   "compartilhamentos": 11,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Você sabia? Combinações do xadrez",
+   "link": "https://www.instagram.com/reel/Dg_DSBFg2p0/",
+   "postado_em": "2026-12-15T19:00:37-03:00",
+   "views": 150,
+   "curtidas": 8,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Reel Universo.IA",
+   "link": "https://www.instagram.com/reel/Dg9w4P-hhJG/",
+   "postado_em": "2026-12-15T07:00:44-03:00",
+   "views": 147,
+   "curtidas": 4,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Reel Universo.IA",
+   "link": "https://www.instagram.com/reel/Dg4J3sByfgN/",
+   "postado_em": "2026-12-13T02:43:28-03:00",
+   "views": 146,
+   "curtidas": 5,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Reel Universo.IA",
+   "link": "https://www.instagram.com/reel/Dg5Cwi2zWNI/",
+   "postado_em": "2026-12-13T11:00:32-03:00",
+   "views": 143,
+   "curtidas": 4,
+   "comentarios": 0,
+   "compartilhamentos": 1,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Reel Universo.IA",
+   "link": "https://www.instagram.com/reel/Dg5AeD4zGCT/",
+   "postado_em": "2026-12-13T10:40:34-03:00",
+   "views": 140,
+   "curtidas": 4,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Reel Universo.IA",
+   "link": "https://www.instagram.com/reel/Dg7nqGiBEaK/",
+   "postado_em": "2026-12-14T12:21:37-03:00",
+   "views": 131,
+   "curtidas": 2,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Reel Universo.IA",
+   "link": "https://www.instagram.com/reel/Dg-TNyIpHV4/",
+   "postado_em": "2026-12-15T12:00:35-03:00",
+   "views": 131,
+   "curtidas": 2,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Reel Universo.IA",
+   "link": "https://www.instagram.com/reel/Dg5Boj2KMS7/",
+   "postado_em": "2026-12-13T10:50:53-03:00",
+   "views": 128,
+   "curtidas": 3,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 0
+  },
+  {
+   "titulo": "Juliane Koepcke — Parte 1",
+   "link": "https://www.instagram.com/reel/Dg_kVxVwg4P/",
+   "postado_em": "2026-12-15T23:49:32-03:00",
+   "views": 115,
+   "curtidas": 1,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 1
+  },
+  {
+   "titulo": "Reel Universo.IA",
+   "link": "https://www.instagram.com/reel/Dg7maNvhs_o/",
+   "postado_em": "2026-12-14T10:50:34-03:00",
+   "views": 91,
+   "curtidas": 2,
+   "comentarios": 0,
+   "compartilhamentos": 0,
+   "salvos": 0,
+   "seguidores": 0
+  }
+ ],
+ "mediana_views_historica": 141,
+ "metas_mensais": {
+  "2026-12": {
+   "seguidores": 40,
+   "views": 15000,
+   "publicacoes": 90
+  }
+ }
 }
