@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-16T01:16:36-03:00",
+ "atualizado_em": "2026-12-16T01:25:55-03:00",
  "fuso": "America/Sao_Paulo",
  "fonte": "Instagram (coletado pelo Bambu)",
  "perfil": {
@@ -46,7 +46,7 @@
  "periodo": {
   "inicio": "2026-11-15",
   "fim": "2026-12-14",
-  "nota": "Último dia fechado: 14/12. Views de 15/12 ainda não fecharam na API."
+  "nota": "Último dia fechado: 14/12. Views de 15/12 ainda não fecharam no Instagram (conferido em 16/12 à 01:25)."
  },
  "totais": {
   "views": 2918,
@@ -65,18 +65,18 @@
  },
  "metas": {
   "semana": {
-   "seguidores_meta": 10,
+   "seguidores_meta": 28,
    "views_meta": 3500,
-   "views_realizado_periodo": 462,
-   "nota_views": "Views de 14/12 (último dia fechado da semana atual na coleta)."
+   "publicacoes_meta": 21,
+   "nota_views": "Semana domingo a sábado, derivada da meta de dezembro desde 12/12."
   },
   "mes": {
-   "seguidores_meta": 40,
-   "views_meta": 15000,
-   "views_realizado": 3037,
-   "publicacoes_meta": 90,
-   "publicacoes_realizado": 17,
-   "nota": "Views e publicações do mês conforme o painel original em 16/12/2026 às 00:40."
+   "seguidores_meta": 80,
+   "views_meta": 10000,
+   "views_realizado": 1573,
+   "publicacoes_meta": 60,
+   "publicacoes_realizado": 15,
+   "nota": "Dezembro contando só desde 12/12: views 12-14/12 fechadas (15/12 aguardando o Instagram fechar), posts 12-15/12."
   },
   "dia": {
    "publicacoes_meta": 3,
@@ -342,9 +342,10 @@
  "mediana_views_historica": 141,
  "metas_mensais": {
   "2026-12": {
-   "seguidores": 40,
-   "views": 15000,
-   "publicacoes": 90
+   "seguidores": 80,
+   "views": 10000,
+   "publicacoes": 60,
+   "nota": "Meta de dezembro contando só desde 12/12 (20 dias: 12-31/12). Antes não conta."
   }
  }
 }

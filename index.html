@@ -196,6 +196,11 @@
 .goal-suggestion.views strong{color:#8de7f0}.goal-suggestion.posts strong{color:#8de9bd}
 .suggestion-why{font-size:11px;color:#c9cde2;line-height:1.55;margin:12px 0 0}
 @media(max-width:650px){.monthly-goals-form,.goal-suggestions{grid-template-columns:1fr 1fr 1fr;gap:7px}.goal-suggestion{padding:10px}.goal-suggestion strong{font-size:16px}.monthly-goal-field{font-size:10px}.monthly-goal-field input{padding:10px 8px}}
+
+.period-switch{display:flex;gap:6px;background:#101224;border:1px solid #4a4278;border-radius:16px;padding:6px;margin:16px 0 4px;position:sticky;top:8px;z-index:6;box-shadow:0 10px 30px #0008}
+.period-switch button{flex:1;border:0;border-radius:12px;background:transparent;color:var(--muted);padding:16px 10px;font-size:17px;font-weight:900;cursor:pointer}
+.period-switch button.active{background:linear-gradient(120deg,#7660db,#c05bb0);color:#fff;box-shadow:0 6px 20px #7c5ce066}
+.period-caption{font-size:11px;color:var(--muted);margin:8px 2px 0;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
 </style>
 </head>
 <body><main class="wrap">
@@ -204,12 +209,13 @@
 <div class="statusline"><span class="status warn" id="connectionStatus">Carregando insights…</span><span class="sub" id="updatedAt">Aguardando dados</span></div>
 <section class="summary" style="margin-top:14px"><div class="mini"><small>Seguidores atuais</small><strong id="followersNow">—</strong></div><div class="mini"><small>Visualizações desde 12/12</small><strong id="viewsNow">—</strong></div><div class="mini"><small>Dias registrados</small><strong id="daysCount">0</strong></div></section>
 <div class="actions"><button class="btn primary" id="syncBtn" onclick="syncNow()">↻ Atualizar agora</button><button class="btn" id="installBtn" onclick="installPWA()">⇩ Instalar aplicativo</button></div>
-<nav class="tabs" aria-label="Seções do painel"><button class="tab active" data-tab="management" onclick="showTab('management')">✦ Análise gerencial</button><button class="tab" data-tab="charts" onclick="showTab('charts')">◈ Dashboards</button><button class="tab" data-tab="ranking" onclick="showTab('ranking')">🏆 Ranking dos Posts</button><button class="tab" data-tab="videos" onclick="showTab('videos')">🎬 Vídeos Novos</button></nav>
+<nav class="tabs" aria-label="Seções do painel"><button class="tab active" data-tab="management" onclick="showTab('management')">✦ Análise gerencial</button><button class="tab" data-tab="charts" onclick="showTab('charts')">◈ Dashboards</button><button class="tab" data-tab="ranking" onclick="showTab('ranking')">🏆 Ranking dos Posts</button><button class="tab" data-tab="videos" onclick="showTab('videos')">🎬 Vídeos Novos</button><button class="tab" data-tab="settings" onclick="showTab('settings')">⚙ Configuração</button></nav>
 
 <section id="managementTab"><div class="management-hero"><div class="eyebrow">VISÃO EXECUTIVA · UNIVERSO IA</div><h2>Como está o seu Instagram?</h2><p>Os 3 pilares do perfil, direto ao ponto. Contagem desde 12/12.</p></div>
+<p class="period-caption">Ver período</p>
 <div class="period-switch" role="tablist" aria-label="Período">
-<button id="periodWeek" class="active" onclick="setPeriod('week')">Semana</button>
-<button id="periodMonth" onclick="setPeriod('month')">Mês</button></div>
+<button id="periodWeek" class="active" onclick="setPeriod('week')">📅 Semana</button>
+<button id="periodMonth" onclick="setPeriod('month')">🗓 Mês</button></div>
 <p class="sub" id="periodLabel" style="margin:8px 2px 0"></p>
 <div class="section"><h2>Diagnóstico dos indicadores</h2><span class="hint" id="diagHint">Meta da semana</span></div>
 <div class="management-grid"><article class="management-card followers" id="managementFollowers"></article><article class="management-card views" id="managementViews"></article><article class="management-card posts" id="managementPosts"></article></div>
@@ -220,27 +226,7 @@
 <div class="section"><h2>Publicações por dia</h2><span class="hint" id="postsHint">Semana atual</span></div>
 <section class="panel mg-chart posts-chart" id="postsDaily"></section>
 <section class="management-summary" id="managementVerdict"><h3>Resumo</h3><p>Carregando…</p></section>
-<section class="panel goals-panel" id="goalsPanel">
- <div class="monthly-goals-head"><div><div class="eyebrow">PLANEJAMENTO · METAS PERSONALIZADAS</div><h3>Metas por mês</h3><p class="sub">Defina os objetivos do mês. A semana deriva da meta mensal.</p></div>
- <label class="date-field">Mês de referência<input class="monthly-goal-month" type="month" id="monthlyGoalMonth" onchange="onGoalMonthChange()"></label></div>
- <div class="monthly-goals-form">
-  <label class="monthly-goal-field">Novos seguidores<input id="monthlyFollowersGoal" type="number" min="0" step="1" inputmode="numeric"></label>
-  <label class="monthly-goal-field">Visualizações<input id="monthlyViewsGoal" type="number" min="0" step="1" inputmode="numeric"></label>
-  <label class="monthly-goal-field">Publicações<input id="monthlyPostsGoal" type="number" min="0" step="1" inputmode="numeric"></label>
- </div>
- <div class="actions"><button class="btn primary" onclick="saveMonthlyGoals()">Salvar metas do mês</button></div>
- <div class="divider"></div>
- <div class="monthly-goals-head"><div><h3>💡 Sugestão do Bambu</h3><p class="sub" id="suggestionSub">Calculada do seu ritmo real desde 12/12.</p></div></div>
- <div class="goal-suggestions">
-  <div class="goal-suggestion"><small>Seguidores</small><strong id="suggestedFollowers">—</strong><span id="suggestedFollowersNote"></span></div>
-  <div class="goal-suggestion views"><small>Views</small><strong id="suggestedViews">—</strong><span id="suggestedViewsNote"></span></div>
-  <div class="goal-suggestion posts"><small>Posts</small><strong id="suggestedPosts">—</strong><span id="suggestedPostsNote"></span></div>
- </div>
- <p class="suggestion-why" id="suggestionWhy"></p>
- <div class="actions"><button class="btn primary" onclick="applySuggestedMonthlyGoals()">Usar sugestão</button></div>
- <div class="goal-status" id="monthlyGoalsStatus"></div>
- <p class="note">Meta salva neste aparelho. Para valer em qualquer aparelho, peça ao Bambu no chat para gravar no dados.json.</p>
-</section></section>
+</section>
 
 
 <section id="chartsTab" hidden>
@@ -265,6 +251,29 @@
 <p>Desempenho de cada parte das séries.</p></div>
 <div id="videosList"></div>
 </section>
+<section id="settingsTab" hidden><div class="management-hero"><div class="eyebrow">CONFIGURAÇÃO</div><h2>Metas e sugestões</h2><p>Dezembro conta só desde 12/12 (20 dias). Janeiro em diante: mês cheio.</p></div>
+<section class="panel goals-panel" id="goalsPanel">
+ <div class="monthly-goals-head"><div><div class="eyebrow">PLANEJAMENTO · METAS PERSONALIZADAS</div><h3>Metas por mês</h3><p class="sub">Dezembro: meta do período 12–31/12 (20 dias). A semana deriva da meta mensal.</p></div>
+ <label class="date-field">Mês de referência<input class="monthly-goal-month" type="month" id="monthlyGoalMonth" onchange="onGoalMonthChange()"></label></div>
+ <div class="monthly-goals-form">
+  <label class="monthly-goal-field">Novos seguidores<input id="monthlyFollowersGoal" type="number" min="0" step="1" inputmode="numeric"></label>
+  <label class="monthly-goal-field">Visualizações<input id="monthlyViewsGoal" type="number" min="0" step="1" inputmode="numeric"></label>
+  <label class="monthly-goal-field">Publicações<input id="monthlyPostsGoal" type="number" min="0" step="1" inputmode="numeric"></label>
+ </div>
+ <div class="actions"><button class="btn primary" onclick="saveMonthlyGoals()">Salvar metas do mês</button></div>
+ <div class="divider"></div>
+ <div class="monthly-goals-head"><div><h3>💡 Sugestão do Bambu</h3><p class="sub" id="suggestionSub">Calculada do seu ritmo real desde 12/12.</p></div></div>
+ <div class="goal-suggestions">
+  <div class="goal-suggestion"><small>Seguidores</small><strong id="suggestedFollowers">—</strong><span id="suggestedFollowersNote"></span></div>
+  <div class="goal-suggestion views"><small>Views</small><strong id="suggestedViews">—</strong><span id="suggestedViewsNote"></span></div>
+  <div class="goal-suggestion posts"><small>Posts</small><strong id="suggestedPosts">—</strong><span id="suggestedPostsNote"></span></div>
+ </div>
+ <p class="suggestion-why" id="suggestionWhy"></p>
+ <div class="actions"><button class="btn primary" onclick="applySuggestedMonthlyGoals()">Usar sugestão</button></div>
+ <div class="goal-status" id="monthlyGoalsStatus"></div>
+ <p class="note">Meta salva neste aparelho. Para valer em qualquer aparelho, peça ao Bambu no chat para gravar no dados.json.</p>
+</section>
+</section>
 <p class="note insights-note">Só acompanhamento. Postagem e Fábrica: aplicativo original. Atualização diária às 21h.</p>
 
 </main>
@@ -276,21 +285,24 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let D=null,V=null,rankingMode='general',installEvent=null,mgPeriod='week';
 const START='2026-12-12';
 const DEFAULT_MONTH_GOAL={followers:40,views:15000,posts:90};
+const DEC_GOAL={followers:80,views:10000,posts:60}; // dezembro contado desde 12/12 (20 dias)
 let GOALS={week:{followers:10,views:3500,posts:21},month:{...DEFAULT_MONTH_GOAL},day:{views:500,posts:3,followers:10/7}};
 function daysInMonth(ym){const[y,m]=ym.split('-').map(Number);return new Date(y,m,0).getDate()}
 function savedGoals(){try{return JSON.parse(localStorage.getItem('universo-ia-metas')||'{}')}catch(e){return{}}}
+function countedDaysInMonth(ym){return ym==='2026-12'?20:daysInMonth(ym)}
 function monthGoal(ym){
   const saved=savedGoals()[ym];
-  if(saved)return{followers:+saved.followers||0,views:+saved.views||0,posts:+saved.posts||0};
+  const legacyDec=ym==='2026-12'&&saved&&+saved.followers===40&&+saved.views===15000&&+saved.posts===90;
+  if(saved&&!legacyDec)return{followers:+saved.followers||0,views:+saved.views||0,posts:+saved.posts||0};
   const fromData=D?.metas_mensais?.[ym];
   if(fromData)return{followers:+fromData.seguidores||0,views:+fromData.views||0,posts:+fromData.publicacoes||0};
-  return{...DEFAULT_MONTH_GOAL};
+  return ym==='2026-12'?{...DEC_GOAL}:{...DEFAULT_MONTH_GOAL};
 }
 function applyGoals(){
-  const ym=currentYM(),g=monthGoal(ym),dim=daysInMonth(ym);
+  const ym=currentYM(),g=monthGoal(ym),cd=countedDaysInMonth(ym);
   GOALS.month={...g};
-  GOALS.week={followers:Math.max(1,Math.round(g.followers*10/40)),views:Math.round(g.views*3500/15000/100)*100,posts:Math.max(1,Math.round(g.posts*21/90))};
-  GOALS.day={followers:g.followers/dim,views:g.views/dim,posts:g.posts/dim};
+  GOALS.day={followers:g.followers/cd,views:g.views/cd,posts:g.posts/cd};
+  GOALS.week={followers:Math.round(GOALS.day.followers*7),views:Math.round(GOALS.day.views*7/100)*100,posts:Math.round(GOALS.day.posts*7)};
 }
 function dec1(v){return Number(v).toLocaleString('pt-BR',{maximumFractionDigits:1})}
 function parseDate(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
@@ -337,8 +349,10 @@ function monthsOf(){
   return [...map.entries()].sort().map(([ym,rs])=>({ym,label:parseDate(ym+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),rows:rs,views:sum(rs,'views'),posts:sum(rs,'publicacoes_feed'),days:rs.filter(r=>r.views!==null).length}));
 }
 function bar(p,color){return `<div class="mg-progress"><i style="width:${Math.min(100,Math.max(0,p))}%;${color?'background:'+color:''}"></i></div>`}
-function statusChip(p,hasData=true){if(!hasData)return '<span class="mg-status">Sem histórico ainda</span>';
-  return p>=100?'<span class="mg-status good">Meta atingida</span>':p>=70?'<span class="mg-status">Perto da meta</span>':'<span class="mg-status bad">Abaixo do ritmo</span>'}
+function statusChip(p,hasData=true,expected=null){if(!hasData)return '<span class="mg-status">Sem histórico ainda</span>';
+  if(p>=100)return '<span class="mg-status good">Meta atingida</span>';
+  if(expected!==null&&expected>0)return p>=expected?'<span class="mg-status good">No ritmo</span>':p>=expected*0.7?'<span class="mg-status">Perto do ritmo</span>':'<span class="mg-status bad">Abaixo do ritmo</span>';
+  return p>=70?'<span class="mg-status">Perto da meta</span>':'<span class="mg-status bad">Abaixo do ritmo</span>'}
 
 function renderHeader(){
   $('followersNow').textContent=fmt(D.perfil.seguidores);
@@ -348,8 +362,8 @@ function renderHeader(){
   $('connectionStatus').className='status good';
   $('updatedAt').textContent='Dados atualizados em '+fmtDateTime(D.atualizado_em)+' pelo Bambu';
 }
-function mgCard(cls,kicker,title,main,meta,p,advice,hasData=true){
-  return `<div class="mg-kicker">${kicker}</div><h3>${title}</h3>${statusChip(p,hasData)}
+function mgCard(cls,kicker,title,main,meta,p,advice,hasData=true,expected=null){
+  return `<div class="mg-kicker">${kicker}</div><h3>${title}</h3>${statusChip(p,hasData,expected)}
   <div class="mg-main">${main}</div><div class="mg-meta">${meta}</div>
   ${hasData?bar(p)+`<div class="mg-meta"><strong>${p}%</strong> da meta</div>`:''}
   <div class="mg-advice">${advice}</div>`;
@@ -366,25 +380,28 @@ function renderManagement(){
   const monthName=parseDate(today.slice(0,7)+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
   $('periodLabel').textContent=week
     ?'Semana de '+fmtDate(days[0])+' a '+fmtDate(days[6])+' (domingo a sábado)'
-    :'Mês de '+monthName+' · contagem desde 12/12';
+    :'Mês de '+monthName+' · contando desde 12/12 (20 dias; antes não conta)';
   $('diagHint').textContent=week?'Meta da semana':'Meta do mês';
-  const hint=week?'Semana atual (dom–sáb)':'Mês atual';
+  const hint=week?'Semana atual (dom–sáb)':'Mês atual · desde 12/12';
+  const elapsed=week?days.filter(k=>k<=today).length:Math.min(countedDaysInMonth(today.slice(0,7)),Math.max(0,(parseDate(today)-parseDate(START))/864e5+1));
+  const expected=week?elapsed/7*100:elapsed/countedDaysInMonth(today.slice(0,7))*100;
+  const goalLabel=week?'Meta da semana':'Meta do mês (12–31/12)';
   $('followersHint').textContent=hint;$('viewsHint').textContent=hint;$('postsHint').textContent=hint;
   const hs=D.historico_seguidores,hsRows=(hs?.serie||[]);
   const hsGain=hsRows.length?hsRows[hsRows.length-1].seguidores-hs.base:0;
   const avgF=hsGain/Math.max(1,(parseDate(hsRows[hsRows.length-1].data)-parseDate(hs.inicio))/864e5);
   $('managementFollowers').innerHTML=mgCard('followers','COMUNIDADE','Seguidores',
     '+'+fmt(real.followers)+' '+(week?'na semana':'no mês'),
-    `Meta ${week?'da semana':'do mês'}: +${fmt(goal.followers)} · total ${fmt(D.perfil.seguidores)}<br>Desde 12/12: +${fmt(hsGain)} (${fmt(hs.base)} → ${fmt(D.perfil.seguidores)})`,
-    pct(real.followers,goal.followers),`Média de +${dec1(avgF)} novos/dia desde 12/12.`);
+    `${goalLabel}: +${fmt(goal.followers)} · total ${fmt(D.perfil.seguidores)}<br>Desde 12/12: +${fmt(hsGain)} (${fmt(hs.base)} → ${fmt(D.perfil.seguidores)})`,
+    pct(real.followers,goal.followers),`Média de +${dec1(avgF)} novos/dia desde 12/12.`,true,expected);
   $('managementViews').innerHTML=mgCard('views','ALCANCE','Visualizações',
     fmt(real.views)+' views '+(week?'na semana':'no mês'),
-    `Meta ${week?'da semana':'do mês'}: ${fmt(goal.views)}<br>${D.totais.views_nao_seguidores_pct.toLocaleString('pt-BR')}% de não-seguidores · ${fmt(D.totais.visitas_perfil)} visitas ao perfil`,
-    pct(real.views,goal.views),'Descoberta funcionando; dia não fechado entra como aguardando.');
+    `${goalLabel}: ${fmt(goal.views)} · contando desde 12/12<br>${D.totais.views_nao_seguidores_pct.toLocaleString('pt-BR')}% de não-seguidores · ${fmt(D.totais.visitas_perfil)} visitas ao perfil`,
+    pct(real.views,goal.views),'15/12: o Instagram ainda não fechou o dia.',true,expected);
   $('managementPosts').innerHTML=mgCard('posts','CONSISTÊNCIA','Publicações',
     fmt(real.posts)+' posts '+(week?'na semana':'no mês'),
-    `Meta ${week?'da semana':'do mês'}: ${fmt(goal.posts)} · ~${dec1(GOALS.day.posts)}/dia<br>Séries em 3 partes: 6h, 17h, 18h`,
-    pct(real.posts,goal.posts),'Ritmo de postagem sustenta o alcance.');
+    `${goalLabel}: ${fmt(goal.posts)} · ~${dec1(GOALS.day.posts)}/dia · desde 12/12<br>Séries em 3 partes: 6h, 17h, 18h`,
+    pct(real.posts,goal.posts),'Ritmo de postagem sustenta o alcance.',true,expected);
   $('managementVerdict').innerHTML=`<h3>Resumo</h3><p>${week?'Semana':'Mês'}: seguidores <strong>${pct(real.followers,goal.followers)}%</strong> da meta · views <strong>${pct(real.views,goal.views)}%</strong> · posts <strong>${pct(real.posts,goal.posts)}%</strong>. Gargalo: comentários (${fmt(D.totais.comentarios)} no período). Juliane Parte 1 subindo; Partes 2 e 3 hoje, 17h e 18h.</p>`;
   renderDailyCharts();
 }
@@ -563,8 +580,8 @@ function renderHeatmaps(){
       op.textContent=parseDate(ym+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});sel.appendChild(op)});
     sel.value=currentYM();}
   const ym=sel.value||currentYM();
-  const g=monthGoal(ym),dim=daysInMonth(ym);
-  const daily={followers:g.followers/dim,views:g.views/dim,posts:g.posts/dim};
+  const g=monthGoal(ym),cd=countedDaysInMonth(ym);
+  const daily={followers:g.followers/cd,views:g.views/cd,posts:g.posts/cd};
   $('followersHeatSub').textContent='Meta: ~'+dec1(daily.followers)+' novos/dia · desde 12/12';
   $('viewsHeatSub').textContent='Meta: ~'+fmt(Math.round(daily.views))+'/dia · desde 12/12';
   $('postsHeatSub').textContent='Meta: ~'+dec1(daily.posts)+'/dia · desde 12/12';
@@ -668,7 +685,7 @@ function renderVideos(){
 
 /* ---------- Navegação / instalação / carga ---------- */
 function showTab(name){
-  ['management','charts','ranking','videos'].forEach(t=>{
+  ['management','charts','ranking','videos','settings'].forEach(t=>{
     const el=$(t+'Tab');if(el)el.hidden=t!==name;});
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
   window.scrollTo({top:0,behavior:'smooth'});
