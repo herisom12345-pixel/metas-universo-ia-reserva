@@ -1,13 +1,47 @@
 {
- "atualizado_em": "2026-12-16T00:56:00-03:00",
+ "atualizado_em": "2026-12-16T01:01:00-03:00",
  "fuso": "America/Sao_Paulo",
  "fonte": "Instagram (coletado pelo Bambu)",
  "perfil": {
   "username": "@universo___ai",
   "nome": "Universo.IA",
-  "seguidores": 68,
-  "seguindo": 203,
+  "seguidores": 69,
+  "seguindo": 204,
   "publicacoes": 27
+ },
+ "historico_seguidores": {
+  "inicio": "2026-12-12",
+  "base": 48,
+  "nota": "Contagem a partir de 12/12/2026. Um registro por dia: total no fim do dia; novos = diferença para o dia anterior.",
+  "serie": [
+   {
+    "data": "2026-12-12",
+    "seguidores": 48,
+    "novos_no_dia": null,
+    "base": true
+   },
+   {
+    "data": "2026-12-13",
+    "seguidores": 59,
+    "novos_no_dia": 11
+   },
+   {
+    "data": "2026-12-14",
+    "seguidores": 64,
+    "novos_no_dia": 5
+   },
+   {
+    "data": "2026-12-15",
+    "seguidores": 68,
+    "novos_no_dia": 4
+   },
+   {
+    "data": "2026-12-16",
+    "seguidores": 69,
+    "novos_no_dia": 1,
+    "parcial": true
+   }
+  ]
  },
  "periodo": {
   "inicio": "2026-11-15",
