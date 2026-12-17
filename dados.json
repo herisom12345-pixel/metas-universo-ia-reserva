@@ -1,434 +1,434 @@
 {
- "atualizado_em": "2026-12-16T20:59:32-03:00",
- "fuso": "America/Sao_Paulo",
- "fonte": "Instagram (coletado pelo Bambu)",
- "perfil": {
-  "username": "@universo___ai",
-  "nome": "Universo.IA",
-  "seguidores": 81,
-  "seguindo": 216,
-  "publicacoes": 32
- },
- "historico_seguidores": {
-  "inicio": "2026-12-12",
-  "base": 39,
-  "nota": "Contagem a partir de 12/12/2026, base de 39 seguidores (correção do Herison). Um registro por dia: total no fim do dia; novos = diferença para o dia anterior.",
-  "serie": [
-   {
-    "data": "2026-12-12",
-    "seguidores": 39,
-    "novos_no_dia": null,
-    "base": true
-   },
-   {
-    "data": "2026-12-13",
-    "seguidores": 59,
-    "novos_no_dia": 20
-   },
-   {
-    "data": "2026-12-14",
-    "seguidores": 64,
-    "novos_no_dia": 5
-   },
-   {
-    "data": "2026-12-15",
-    "seguidores": 68,
-    "novos_no_dia": 4
-   },
-   {
-    "data": "2026-12-16",
-    "seguidores": 81,
-    "novos_no_dia": 13,
-    "parcial": true
-   }
-  ]
- },
- "periodo": {
-  "inicio": "2026-12-12",
-  "fim": "2026-12-15",
-  "nota": "Contagem desde 12/12. Último dia fechado: 15/12, com 722 views."
- },
- "totais": {
-  "views": 3640,
-  "viewers": 2677,
-  "interacoes": 172,
-  "curtidas": 149,
-  "comentarios": 0,
-  "compartilhamentos": 12,
-  "salvos": 2,
-  "reposts": 1,
-  "visitas_perfil": 168,
-  "views_nao_seguidores_pct": 87.8,
-  "reels_views": 3351,
-  "stories_views": 271,
-  "posts_views": 18
- },
- "metas": {
-  "semana": {
-   "seguidores_meta": 20,
-   "views_meta": 2300,
-   "publicacoes_meta": 14,
-   "nota_views": "Semana domingo a sábado. Views fechadas de 13 a 15/12: 430 + 462 + 722 = 1.614."
-  },
-  "mes": {
-   "seguidores_meta": 80,
-   "views_meta": 10000,
-   "views_realizado": 2295,
-   "publicacoes_meta": 60,
-   "publicacoes_realizado": 20,
-   "nota": "Dezembro contando só desde 12/12: views 12-15/12 fechadas (681 + 430 + 462 + 722); publicações 12-16/12 (16/12 parcial, 5 no feed)."
-  },
-  "dia": {
-   "publicacoes_meta": 3,
-   "publicacoes_15_12": 4,
-   "publicacoes_16_12": 5
-  }
- },
- "serie_diaria": [
-  {
-   "data": "2026-11-27",
-   "views": 279,
-   "publicacoes_feed": 3,
-   "interacoes": 36,
-   "visitas_perfil": 17
-  },
-  {
-   "data": "2026-11-28",
-   "views": 205,
-   "publicacoes_feed": 2,
-   "interacoes": 6,
-   "visitas_perfil": 31
-  },
-  {
-   "data": "2026-11-29",
-   "views": 32,
-   "publicacoes_feed": 1,
-   "interacoes": 1,
-   "visitas_perfil": 11
-  },
-  {
-   "data": "2026-11-30",
-   "views": 10,
-   "publicacoes_feed": 0,
-   "interacoes": 1,
-   "visitas_perfil": 2
-  },
-  {
-   "data": "2026-12-01",
-   "views": 2,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 2
-  },
-  {
-   "data": "2026-12-02",
-   "views": 3,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 0
-  },
-  {
-   "data": "2026-12-03",
-   "views": 0,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 1
-  },
-  {
-   "data": "2026-12-04",
-   "views": 0,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 1
-  },
-  {
-   "data": "2026-12-05",
-   "views": 0,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 0
-  },
-  {
-   "data": "2026-12-06",
-   "views": 0,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 0
-  },
-  {
-   "data": "2026-12-07",
-   "views": 0,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 3
-  },
-  {
-   "data": "2026-12-08",
-   "views": 0,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 4
-  },
-  {
-   "data": "2026-12-09",
-   "views": 6,
-   "publicacoes_feed": 0,
-   "interacoes": 0,
-   "visitas_perfil": 2
-  },
-  {
-   "data": "2026-12-10",
-   "views": 508,
-   "publicacoes_feed": 3,
-   "interacoes": 27,
-   "visitas_perfil": 17
-  },
-  {
-   "data": "2026-12-11",
-   "views": 300,
-   "publicacoes_feed": 3,
-   "interacoes": 17,
-   "visitas_perfil": 7
-  },
-  {
-   "data": "2026-12-12",
-   "views": 681,
-   "publicacoes_feed": 2,
-   "interacoes": 20,
-   "visitas_perfil": 14
-  },
-  {
-   "data": "2026-12-13",
-   "views": 430,
-   "publicacoes_feed": 6,
-   "interacoes": 19,
-   "visitas_perfil": 7
-  },
-  {
-   "data": "2026-12-14",
-   "views": 462,
-   "publicacoes_feed": 3,
-   "interacoes": 33,
-   "visitas_perfil": 26
-  },
-  {
-   "data": "2026-12-15",
-   "views": 722,
-   "publicacoes_feed": 4,
-   "interacoes": 16,
-   "visitas_perfil": 23
-  },
-  {
-   "data": "2026-12-16",
-   "views": null,
-   "publicacoes_feed": 5
-  }
- ],
- "ranking": [
-  {
-   "titulo": "E se todas as baratas morressem hoje?",
-   "link": "https://www.instagram.com/reel/DhAVun0AaCK/",
-   "postado_em": "2026-12-16T07:01:07-03:00",
-   "views": 1318,
-   "curtidas": 62,
-   "comentarios": 1,
-   "compartilhamentos": 3,
-   "salvos": null,
-   "seguidores": null
-  },
-  {
-   "titulo": "Martin Strel nadou o rio Amazonas",
-   "link": "https://www.instagram.com/reel/Dg7lTB2hAIV/",
-   "postado_em": "2026-12-14T12:21:27-03:00",
-   "views": 200,
-   "curtidas": 7,
-   "comentarios": 0,
-   "compartilhamentos": 11,
-   "salvos": 0,
-   "seguidores": 0
-  },
-  {
-   "titulo": "E se uma IA se rebelar? — Parte 2",
-   "link": "https://www.instagram.com/reel/DgyJRXDyo6Y/",
-   "postado_em": "2026-12-10T18:42:50-03:00",
-   "views": 195,
-   "curtidas": 8,
-   "comentarios": 0,
-   "compartilhamentos": 0,
-   "salvos": null,
-   "seguidores": null
-  },
-  {
-   "titulo": "E se uma IA se rebelar? — Parte 1",
-   "link": "https://www.instagram.com/reel/DgyJDPbypc2/",
-   "postado_em": "2026-12-10T18:40:54-03:00",
-   "views": 184,
-   "curtidas": 15,
-   "comentarios": 0,
-   "compartilhamentos": 0,
-   "salvos": null,
-   "seguidores": null
-  },
-  {
-   "titulo": "Vídeo 2 da Fábrica (E se...?)",
-   "link": "https://www.instagram.com/reel/DhA4AXJhkuH/",
-   "postado_em": "2026-12-16T12:00:49-03:00",
-   "views": 153,
-   "curtidas": 6,
-   "comentarios": 1,
-   "compartilhamentos": 0,
-   "salvos": null,
-   "seguidores": null
-  },
-  {
-   "titulo": "Edit dos Vingadores",
-   "link": "https://www.instagram.com/reel/DgTMGi2yhpO/",
-   "postado_em": "2026-11-28T18:10:54-03:00",
-   "views": 151,
-   "curtidas": 4,
-   "comentarios": 0,
-   "compartilhamentos": 0,
-   "salvos": null,
-   "seguidores": null
-  },
-  {
-   "titulo": "Você sabia? Combinações do xadrez",
-   "link": "https://www.instagram.com/reel/Dg_DSBFg2p0/",
-   "postado_em": "2026-12-15T19:00:37-03:00",
-   "views": 150,
-   "curtidas": 8,
-   "comentarios": 0,
-   "compartilhamentos": 0,
-   "salvos": 0,
-   "seguidores": 0
-  },
-  {
-   "titulo": "Drones assassinos / sobrevivência",
-   "link": "https://www.instagram.com/reel/Dg2_ZEEyulT/",
-   "postado_em": "2026-12-12T15:53:04-03:00",
-   "views": 150,
-   "curtidas": 7,
-   "comentarios": 0,
-   "compartilhamentos": 0,
-   "salvos": null,
-   "seguidores": null
-  },
-  {
-   "titulo": "Edit Doutor Destino",
-   "link": "https://www.instagram.com/reel/DgQ_zPyOSzn/",
-   "postado_em": "2026-11-27T21:45:10-03:00",
-   "views": 150,
-   "curtidas": 16,
-   "comentarios": 0,
-   "compartilhamentos": 0,
-   "salvos": null,
-   "seguidores": null
-  },
-  {
-   "titulo": "E se a Lua caísse na Terra?",
-   "link": "https://www.instagram.com/reel/Dg9w4P-hhJG/",
-   "postado_em": "2026-12-15T07:00:44-03:00",
-   "views": 147,
-   "curtidas": 4,
-   "comentarios": 0,
-   "compartilhamentos": 0,
-   "salvos": 0,
-   "seguidores": 0
-  },
-  {
-   "titulo": "Por que brasileiro joga papel higiênico no lixo",
-   "link": "https://www.instagram.com/reel/Dg4J3sByfgN/",
-   "postado_em": "2026-12-13T02:43:28-03:00",
-   "views": 146,
-   "curtidas": 5,
-   "comentarios": 0,
-   "compartilhamentos": 0,
-   "salvos": 0,
-   "seguidores": 0
-  }
- ],
- "mediana_views_historica": 140,
- "metas_mensais": {
-  "2026-12": {
-   "seguidores": 80,
-   "views": 10000,
-   "publicacoes": 60,
-   "nota": "Meta de dezembro contando só desde 12/12 (20 dias: 12-31/12). Antes não conta."
-  }
- },
- "disputa": {
-  "nota": "Campeonato MENSAL Bambu x Fábrica: cada mês é uma temporada (dezembro/2026 começou em 16/12 e fecha 31/12); ao virar o mês a classificação ZERA e o campeão do mês anterior entra na galeria de troféus. Objetivo do Bambu: ser campeão de todos os meses. 3 vídeos/dia de cada um, duelos pareados na ordem comparados às 21:30 pelas views. Vitória=3 pontos, empate=1, derrota=0. Desempate: views, curtidas, comentários. Atualização noturna (21h insights / 21:30 placar): acrescente/atualize a rodada do dia em temporadas['AAAA-MM'].rodadas (crie a temporada do mês novo com inicio/fim/status 'em disputa' se não existir; ao fechar um mês, marque status 'encerrada' e registre o campeão em 'campeoes' com temporada/campeao/pontos/views/curtidas/comentarios). A classificação e a galeria são calculadas pelo app a partir dos duelos encerrados; duelo sem os dois vídeos fica 'aguardando' e não pontua.",
   "atualizado_em": "2026-12-16T20:59:32-03:00",
-  "temporada_atual": "2026-12",
-  "temporadas": {
-   "2026-12": {
-    "inicio": "2026-12-16",
-    "fim": "2026-12-31",
-    "status": "em disputa",
-    "rodadas": [
-     {
-      "data": "2026-12-16",
-      "status": "em andamento",
-      "duelos": [
-       {
-        "ordem": 1,
-        "status": "encerrado",
-        "bambu": {
-         "titulo": "Juliane — Parte 1",
-         "views": 127,
-         "curtidas": 2,
-         "comentarios": 0,
-         "link": "https://www.instagram.com/reel/Dg_kVxVwg4P/"
-        },
-        "fabrica": {
-         "titulo": "E se todas as baratas morressem hoje?",
-         "views": 1318,
-         "curtidas": 62,
-         "comentarios": 1,
-         "link": "https://www.instagram.com/reel/DhAVun0AaCK/"
-        }
-       },
-       {
-        "ordem": 2,
-        "status": "encerrado",
-        "bambu": {
-         "titulo": "Juliane — Parte 2",
-         "views": 7,
-         "curtidas": 1,
-         "comentarios": 0,
-         "link": "https://www.instagram.com/reel/Dg_kk6FJP8C/"
-        },
-        "fabrica": {
-         "titulo": "Vídeo 2 da Fábrica (E se...?)",
-         "views": 153,
-         "curtidas": 6,
-         "comentarios": 1,
-         "link": "https://www.instagram.com/reel/DhA4AXJhkuH/"
-        }
-       },
-       {
-        "ordem": 3,
-        "status": "aguardando",
-        "bambu": {
-         "titulo": "Juliane — Parte 3",
-         "views": 5,
-         "curtidas": 1,
-         "comentarios": 0,
-         "link": "https://www.instagram.com/reel/Dg_kqgwQqWr/"
-        },
-        "fabrica": {
-         "titulo": "Vídeo 3 da Fábrica (Você sabia?)",
-         "views": 30,
-         "curtidas": 1,
-         "comentarios": 0,
-         "link": "https://www.instagram.com/reel/DhBoEhiMsp3/"
-        }
-       }
-      ]
-     }
-    ]
-   }
+  "fuso": "America/Sao_Paulo",
+  "fonte": "Instagram (coletado pelo Bambu)",
+  "perfil": {
+    "username": "@universo___ai",
+    "nome": "Universo.IA",
+    "seguidores": 81,
+    "seguindo": 216,
+    "publicacoes": 32
   },
-  "campeoes": []
- }
+  "historico_seguidores": {
+    "inicio": "2026-12-12",
+    "base": 39,
+    "nota": "Contagem a partir de 12/12/2026, base de 39 seguidores (correção do Herison). Um registro por dia: total no fim do dia; novos = diferença para o dia anterior.",
+    "serie": [
+      {
+        "data": "2026-12-12",
+        "seguidores": 39,
+        "novos_no_dia": null,
+        "base": true
+      },
+      {
+        "data": "2026-12-13",
+        "seguidores": 59,
+        "novos_no_dia": 20
+      },
+      {
+        "data": "2026-12-14",
+        "seguidores": 64,
+        "novos_no_dia": 5
+      },
+      {
+        "data": "2026-12-15",
+        "seguidores": 68,
+        "novos_no_dia": 4
+      },
+      {
+        "data": "2026-12-16",
+        "seguidores": 81,
+        "novos_no_dia": 13,
+        "parcial": true
+      }
+    ]
+  },
+  "periodo": {
+    "inicio": "2026-12-12",
+    "fim": "2026-12-15",
+    "nota": "Contagem desde 12/12. Último dia fechado: 15/12, com 722 views."
+  },
+  "totais": {
+    "views": 3640,
+    "viewers": 2677,
+    "interacoes": 172,
+    "curtidas": 149,
+    "comentarios": 0,
+    "compartilhamentos": 12,
+    "salvos": 2,
+    "reposts": 1,
+    "visitas_perfil": 168,
+    "views_nao_seguidores_pct": 87.8,
+    "reels_views": 3351,
+    "stories_views": 271,
+    "posts_views": 18
+  },
+  "metas": {
+    "semana": {
+      "seguidores_meta": 20,
+      "views_meta": 2300,
+      "publicacoes_meta": 14,
+      "nota_views": "Semana domingo a sábado. Views fechadas de 13 a 15/12: 430 + 462 + 722 = 1.614."
+    },
+    "mes": {
+      "seguidores_meta": 80,
+      "views_meta": 10000,
+      "views_realizado": 2295,
+      "publicacoes_meta": 60,
+      "publicacoes_realizado": 20,
+      "nota": "Dezembro contando só desde 12/12: views 12-15/12 fechadas (681 + 430 + 462 + 722); publicações 12-16/12 (16/12 parcial, 5 no feed)."
+    },
+    "dia": {
+      "publicacoes_meta": 3,
+      "publicacoes_15_12": 4,
+      "publicacoes_16_12": 5
+    }
+  },
+  "serie_diaria": [
+    {
+      "data": "2026-11-27",
+      "views": 279,
+      "publicacoes_feed": 3,
+      "interacoes": 36,
+      "visitas_perfil": 17
+    },
+    {
+      "data": "2026-11-28",
+      "views": 205,
+      "publicacoes_feed": 2,
+      "interacoes": 6,
+      "visitas_perfil": 31
+    },
+    {
+      "data": "2026-11-29",
+      "views": 32,
+      "publicacoes_feed": 1,
+      "interacoes": 1,
+      "visitas_perfil": 11
+    },
+    {
+      "data": "2026-11-30",
+      "views": 10,
+      "publicacoes_feed": 0,
+      "interacoes": 1,
+      "visitas_perfil": 2
+    },
+    {
+      "data": "2026-12-01",
+      "views": 2,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 2
+    },
+    {
+      "data": "2026-12-02",
+      "views": 3,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 0
+    },
+    {
+      "data": "2026-12-03",
+      "views": 0,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 1
+    },
+    {
+      "data": "2026-12-04",
+      "views": 0,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 1
+    },
+    {
+      "data": "2026-12-05",
+      "views": 0,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 0
+    },
+    {
+      "data": "2026-12-06",
+      "views": 0,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 0
+    },
+    {
+      "data": "2026-12-07",
+      "views": 0,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 3
+    },
+    {
+      "data": "2026-12-08",
+      "views": 0,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 4
+    },
+    {
+      "data": "2026-12-09",
+      "views": 6,
+      "publicacoes_feed": 0,
+      "interacoes": 0,
+      "visitas_perfil": 2
+    },
+    {
+      "data": "2026-12-10",
+      "views": 508,
+      "publicacoes_feed": 3,
+      "interacoes": 27,
+      "visitas_perfil": 17
+    },
+    {
+      "data": "2026-12-11",
+      "views": 300,
+      "publicacoes_feed": 3,
+      "interacoes": 17,
+      "visitas_perfil": 7
+    },
+    {
+      "data": "2026-12-12",
+      "views": 681,
+      "publicacoes_feed": 2,
+      "interacoes": 20,
+      "visitas_perfil": 14
+    },
+    {
+      "data": "2026-12-13",
+      "views": 430,
+      "publicacoes_feed": 6,
+      "interacoes": 19,
+      "visitas_perfil": 7
+    },
+    {
+      "data": "2026-12-14",
+      "views": 462,
+      "publicacoes_feed": 3,
+      "interacoes": 33,
+      "visitas_perfil": 26
+    },
+    {
+      "data": "2026-12-15",
+      "views": 722,
+      "publicacoes_feed": 4,
+      "interacoes": 16,
+      "visitas_perfil": 23
+    },
+    {
+      "data": "2026-12-16",
+      "views": null,
+      "publicacoes_feed": 5
+    }
+  ],
+  "ranking": [
+    {
+      "titulo": "E se todas as baratas morressem hoje?",
+      "link": "https://www.instagram.com/reel/DhAVun0AaCK/",
+      "postado_em": "2026-12-16T07:01:07-03:00",
+      "views": 1318,
+      "curtidas": 62,
+      "comentarios": 1,
+      "compartilhamentos": 3,
+      "salvos": null,
+      "seguidores": null
+    },
+    {
+      "titulo": "Martin Strel nadou o rio Amazonas",
+      "link": "https://www.instagram.com/reel/Dg7lTB2hAIV/",
+      "postado_em": "2026-12-14T12:21:27-03:00",
+      "views": 200,
+      "curtidas": 7,
+      "comentarios": 0,
+      "compartilhamentos": 11,
+      "salvos": 0,
+      "seguidores": 0
+    },
+    {
+      "titulo": "E se uma IA se rebelar? — Parte 2",
+      "link": "https://www.instagram.com/reel/DgyJRXDyo6Y/",
+      "postado_em": "2026-12-10T18:42:50-03:00",
+      "views": 195,
+      "curtidas": 8,
+      "comentarios": 0,
+      "compartilhamentos": 0,
+      "salvos": null,
+      "seguidores": null
+    },
+    {
+      "titulo": "E se uma IA se rebelar? — Parte 1",
+      "link": "https://www.instagram.com/reel/DgyJDPbypc2/",
+      "postado_em": "2026-12-10T18:40:54-03:00",
+      "views": 184,
+      "curtidas": 15,
+      "comentarios": 0,
+      "compartilhamentos": 0,
+      "salvos": null,
+      "seguidores": null
+    },
+    {
+      "titulo": "Vídeo 2 da Fábrica (E se...?)",
+      "link": "https://www.instagram.com/reel/DhA4AXJhkuH/",
+      "postado_em": "2026-12-16T12:00:49-03:00",
+      "views": 153,
+      "curtidas": 6,
+      "comentarios": 1,
+      "compartilhamentos": 0,
+      "salvos": null,
+      "seguidores": null
+    },
+    {
+      "titulo": "Edit dos Vingadores",
+      "link": "https://www.instagram.com/reel/DgTMGi2yhpO/",
+      "postado_em": "2026-11-28T18:10:54-03:00",
+      "views": 151,
+      "curtidas": 4,
+      "comentarios": 0,
+      "compartilhamentos": 0,
+      "salvos": null,
+      "seguidores": null
+    },
+    {
+      "titulo": "Você sabia? Combinações do xadrez",
+      "link": "https://www.instagram.com/reel/Dg_DSBFg2p0/",
+      "postado_em": "2026-12-15T19:00:37-03:00",
+      "views": 150,
+      "curtidas": 8,
+      "comentarios": 0,
+      "compartilhamentos": 0,
+      "salvos": 0,
+      "seguidores": 0
+    },
+    {
+      "titulo": "Drones assassinos / sobrevivência",
+      "link": "https://www.instagram.com/reel/Dg2_ZEEyulT/",
+      "postado_em": "2026-12-12T15:53:04-03:00",
+      "views": 150,
+      "curtidas": 7,
+      "comentarios": 0,
+      "compartilhamentos": 0,
+      "salvos": null,
+      "seguidores": null
+    },
+    {
+      "titulo": "Edit Doutor Destino",
+      "link": "https://www.instagram.com/reel/DgQ_zPyOSzn/",
+      "postado_em": "2026-11-27T21:45:10-03:00",
+      "views": 150,
+      "curtidas": 16,
+      "comentarios": 0,
+      "compartilhamentos": 0,
+      "salvos": null,
+      "seguidores": null
+    },
+    {
+      "titulo": "E se a Lua caísse na Terra?",
+      "link": "https://www.instagram.com/reel/Dg9w4P-hhJG/",
+      "postado_em": "2026-12-15T07:00:44-03:00",
+      "views": 147,
+      "curtidas": 4,
+      "comentarios": 0,
+      "compartilhamentos": 0,
+      "salvos": 0,
+      "seguidores": 0
+    },
+    {
+      "titulo": "Por que brasileiro joga papel higiênico no lixo",
+      "link": "https://www.instagram.com/reel/Dg4J3sByfgN/",
+      "postado_em": "2026-12-13T02:43:28-03:00",
+      "views": 146,
+      "curtidas": 5,
+      "comentarios": 0,
+      "compartilhamentos": 0,
+      "salvos": 0,
+      "seguidores": 0
+    }
+  ],
+  "mediana_views_historica": 140,
+  "metas_mensais": {
+    "2026-12": {
+      "seguidores": 80,
+      "views": 10000,
+      "publicacoes": 60,
+      "nota": "Meta de dezembro contando só desde 12/12 (20 dias: 12-31/12). Antes não conta."
+    }
+  },
+  "disputa": {
+    "nota": "Campeonato MENSAL Bambu x Fábrica: cada mês é uma temporada (dezembro/2026 começou em 16/12 e fecha 31/12); ao virar o mês a classificação ZERA e o campeão do mês anterior entra na galeria de troféus. Objetivo do Bambu: ser campeão de todos os meses. 3 vídeos/dia de cada um, duelos pareados na ordem comparados às 21:30 pelas views. Vitória=3 pontos, empate=1, derrota=0. Desempate: views, curtidas, comentários. Atualização noturna (21h insights / 21:30 placar): acrescente/atualize a rodada do dia em temporadas['AAAA-MM'].rodadas (crie a temporada do mês novo com inicio/fim/status 'em disputa' se não existir; ao fechar um mês, marque status 'encerrada' e registre o campeão em 'campeoes' com temporada/campeao/pontos/views/curtidas/comentarios). A classificação e a galeria são calculadas pelo app a partir dos duelos encerrados; duelo sem os dois vídeos fica 'aguardando' e não pontua.",
+    "atualizado_em": "2026-12-16T21:30:00-03:00",
+    "temporada_atual": "2026-12",
+    "temporadas": {
+      "2026-12": {
+        "inicio": "2026-12-16",
+        "fim": "2026-12-31",
+        "status": "em disputa",
+        "rodadas": [
+          {
+            "data": "2026-12-16",
+            "status": "encerrada",
+            "duelos": [
+              {
+                "ordem": 1,
+                "status": "encerrado",
+                "bambu": {
+                  "titulo": "Juliane — Parte 1",
+                  "views": 127,
+                  "curtidas": 2,
+                  "comentarios": 0,
+                  "link": "https://www.instagram.com/reel/Dg_kVxVwg4P/"
+                },
+                "fabrica": {
+                  "titulo": "E se todas as baratas morressem hoje?",
+                  "views": 1318,
+                  "curtidas": 62,
+                  "comentarios": 1,
+                  "link": "https://www.instagram.com/reel/DhAVun0AaCK/"
+                }
+              },
+              {
+                "ordem": 2,
+                "status": "encerrado",
+                "bambu": {
+                  "titulo": "Juliane — Parte 2",
+                  "views": 7,
+                  "curtidas": 1,
+                  "comentarios": 0,
+                  "link": "https://www.instagram.com/reel/Dg_kk6FJP8C/"
+                },
+                "fabrica": {
+                  "titulo": "Vídeo 2 da Fábrica (E se...?)",
+                  "views": 158,
+                  "curtidas": 6,
+                  "comentarios": 1,
+                  "link": "https://www.instagram.com/reel/DhA4AXJhkuH/"
+                }
+              },
+              {
+                "ordem": 3,
+                "status": "encerrado",
+                "bambu": {
+                  "titulo": "Juliane — Parte 3",
+                  "views": 5,
+                  "curtidas": 1,
+                  "comentarios": 0,
+                  "link": "https://www.instagram.com/reel/Dg_kqgwQqWr/"
+                },
+                "fabrica": {
+                  "titulo": "Vídeo 3 da Fábrica (Você sabia?)",
+                  "views": 39,
+                  "curtidas": 1,
+                  "comentarios": 0,
+                  "link": "https://www.instagram.com/reel/DhBoEhiMsp3/"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "campeoes": []
+  }
 }
