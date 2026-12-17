@@ -1,49 +1,95 @@
 {
- "atualizado_em": "2026-12-16T01:42:33-03:00",
- "mediana_views_historica": 141,
+ "atualizado_em": "2026-12-16T20:59:32-03:00",
+ "mediana_views_historica": 140,
  "series": [
   {
+   "tema": "E se ninguém conseguisse mentir por 24 horas?",
+   "descricao": "Série diária em 3 partes de 60s, agendada para 17/12 às 06h, 13h e 18h.",
+   "nota": "Produzida e agendada em 16/12 com autorização do Herison.",
+   "partes": [
+    {
+     "parte": 1,
+     "titulo": "Às 8h da manhã, o primeiro casamento acabou",
+     "status": "agendado",
+     "agendado_para": "2026-12-17T06:00:00-03:00",
+     "views": null,
+     "curtidas": null,
+     "comentarios": null,
+     "compartilhamentos": null,
+     "salvos": null,
+     "seguidores": null,
+     "link": null
+    },
+    {
+     "parte": 2,
+     "titulo": "O político confessou tudo ao vivo",
+     "status": "agendado",
+     "agendado_para": "2026-12-17T13:00:00-03:00",
+     "views": null,
+     "curtidas": null,
+     "comentarios": null,
+     "compartilhamentos": null,
+     "salvos": null,
+     "seguidores": null,
+     "link": null
+    },
+    {
+     "parte": 3,
+     "titulo": "A avó guardou esse segredo por 40 anos",
+     "status": "agendado",
+     "agendado_para": "2026-12-17T18:00:00-03:00",
+     "views": null,
+     "curtidas": null,
+     "comentarios": null,
+     "compartilhamentos": null,
+     "salvos": null,
+     "seguidores": null,
+     "link": null
+    }
+   ]
+  },
+  {
    "descricao": "História real em 3 partes de 60s.",
-   "nota": "Parte 1 no ar desde 15/12 23h49. Partes 2 e 3 hoje, 17h e 18h.",
+   "nota": "3 partes no ar: Parte 1 em 15/12 23h49, Partes 2 e 3 em 16/12 às 17h e 18h.",
    "partes": [
     {
      "comentarios": 0,
      "compartilhamentos": 0,
-     "curtidas": 1,
+     "curtidas": 2,
      "link": "https://www.instagram.com/reel/Dg_kVxVwg4P/",
      "parte": 1,
-     "postado_em": "2026-12-15T23:49:00-03:00",
+     "postado_em": "2026-12-15T23:49:32-03:00",
      "salvos": 0,
      "seguidores": 1,
      "status": "postado",
      "titulo": "Ela caiu de 3.000 metros... e acordou viva",
-     "views": 116
+     "views": 127
     },
     {
-     "agendado_para": "2026-12-16T17:00:00-03:00",
-     "comentarios": null,
-     "compartilhamentos": null,
-     "curtidas": null,
-     "link": null,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "curtidas": 1,
+     "link": "https://www.instagram.com/reel/Dg_kk6FJP8C/",
      "parte": 2,
-     "salvos": null,
-     "seguidores": null,
-     "status": "agendado",
+     "salvos": 0,
+     "seguidores": 0,
+     "status": "postado",
      "titulo": "11 dias sozinha na Amazônia",
-     "views": null
+     "views": 7,
+     "postado_em": "2026-12-16T17:00:02-03:00"
     },
     {
-     "agendado_para": "2026-12-16T18:00:00-03:00",
-     "comentarios": null,
-     "compartilhamentos": null,
-     "curtidas": null,
-     "link": null,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "curtidas": 1,
+     "link": "https://www.instagram.com/reel/Dg_kqgwQqWr/",
      "parte": 3,
-     "salvos": null,
-     "seguidores": null,
-     "status": "agendado",
+     "salvos": 0,
+     "seguidores": 0,
+     "status": "postado",
      "titulo": "A única sobrevivente",
-     "views": null
+     "views": 5,
+     "postado_em": "2026-12-16T18:00:03-03:00"
     }
    ],
    "tema": "Juliane Koepcke — caiu de 3.000 metros e sobreviveu"
