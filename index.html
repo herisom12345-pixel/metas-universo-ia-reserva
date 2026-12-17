@@ -291,7 +291,7 @@
 </div>
 </section>
 
-<section id="rankingTab" hidden><div class="ranking-hero"><div class="eyebrow">LIGA UNIVERSO IA · TEMPORADA ATUAL</div><h2>🏆 Ranking dos Posts</h2><p>Publicações recentes, números reais.</p></div><div class="ranking-tabs"><button class="active" data-ranking="general" onclick="showRanking('general')">🏆 Geral</button><button data-ranking="views" onclick="showRanking('views')">👁 Views</button><button data-ranking="comments" onclick="showRanking('comments')">💬 Comentários</button><button data-ranking="likes" onclick="showRanking('likes')">❤️ Curtidas</button></div><div id="rankingLeague"></div><p class="league-note">Ordenado por views, da maior para a menor. Empate: curtidas, depois comentários.</p></section>
+<section id="rankingTab" hidden><div class="ranking-hero"><div class="eyebrow">LIGA UNIVERSO IA · TEMPORADA ATUAL</div><h2>🏆 Ranking dos Posts</h2><p>Publicações recentes, números reais.</p></div><div class="ranking-tabs"><button class="active" data-ranking="general" onclick="showRanking('general')">🏆 Geral</button><button data-ranking="views" onclick="showRanking('views')">👁 Views</button><button data-ranking="comments" onclick="showRanking('comments')">💬 Comentários</button><button data-ranking="likes" onclick="showRanking('likes')">❤️ Curtidas</button></div><div id="rankingLeague"></div><p class="league-note">Ordenado por views, da maior para a menor. Empate: curtidas, depois comentários. Pontos = views + (curtidas × 5) + (comentários × 10) + (compartilhamentos × 10, quando o Instagram informa).</p></section>
 
 <section id="videosTab" hidden>
 <div class="ranking-hero"><div class="eyebrow">SÉRIES DO BAMBU · UNIVERSO IA</div><h2>🎬 Vídeos Novos</h2>
@@ -772,12 +772,13 @@ function renderRanking(){
   $('rankingLeague').innerHTML=`<div class="league-wrap"><div class="league-head">
     <strong>Liga Universo IA</strong><span>${posts.length} publicações recentes · dados reais</span></div>
     <div class="league-scroll"><table class="league-table"><thead><tr><th>#</th><th>Publicação</th>
-    <th>Views</th><th>Comentários</th><th>Curtidas</th><th>Compart.</th></tr></thead><tbody>
+    <th>Views</th><th>Comentários</th><th>Curtidas</th><th>Compart.</th><th>Pontos</th></tr></thead><tbody>
     ${posts.map((p,i)=>`<tr><td><span class="league-pos ${medals[i]||''}">${i+1}</span></td>
       <td><div class="league-post"><div><b>${p.link?`<a class="league-link" href="${p.link}" target="_blank" rel="noopener">${esc(p.titulo)}</a>`:esc(p.titulo)}</b>
       <small>${new Date(p.postado_em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} · ${new Date(p.postado_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div></div></td>
       <td>${fmt(p.views)}</td><td>${fmt(p.comentarios)}</td>
-      <td>${fmt(p.curtidas)}</td><td>${fmt(p.compartilhamentos)}</td></tr>`).join('')}
+      <td>${fmt(p.curtidas)}</td><td>${fmt(p.compartilhamentos)}</td>
+      <td class="league-score">${fmt((p.views||0)+(p.curtidas||0)*5+(p.comentarios||0)*10+(p.compartilhamentos||0)*10)}</td></tr>`).join('')}
     </tbody></table></div></div>`;
 }
 
