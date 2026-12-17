@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T21:43:00-03:00",
+  "atualizado_em": "2026-12-16T21:47:00-03:00",
   "fuso": "America/Sao_Paulo",
   "fonte": "Instagram (coletado pelo Bambu)",
   "perfil": {
@@ -75,13 +75,13 @@
       "views_meta": 10000,
       "views_realizado": 2295,
       "publicacoes_meta": 60,
-      "publicacoes_realizado": 20,
-      "nota": "Dezembro contando só desde 12/12: views 12-15/12 fechadas (681 + 430 + 462 + 722); publicações 12-16/12 (16/12 parcial, 5 no feed)."
+      "publicacoes_realizado": 21,
+      "nota": "Dezembro contando só desde 12/12: views 12-15/12 fechadas (681 + 430 + 462 + 722); publicações 12-16/12 (16/12 parcial, 6 no feed: 3 do Bambu + 3 da Fábrica)."
     },
     "dia": {
       "publicacoes_meta": 3,
       "publicacoes_15_12": 4,
-      "publicacoes_16_12": 5
+      "publicacoes_16_12": 6
     }
   },
   "serie_diaria": [
@@ -221,7 +221,7 @@
     {
       "data": "2026-12-16",
       "views": null,
-      "publicacoes_feed": 5
+      "publicacoes_feed": 6
     }
   ],
   "ranking": [
