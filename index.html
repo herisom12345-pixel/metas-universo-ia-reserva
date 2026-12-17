@@ -371,12 +371,20 @@ function periodDays(){
   const ym=today.slice(0,7),dim=daysInMonth(ym);
   return Array.from({length:dim},(_,i)=>ym+'-'+String(i+1).padStart(2,'0'));
 }
+function partialViews(k){
+  // Views PARCIAIS de hoje: soma dos vídeos do dia (aparece na hora, igual ao
+  // Campeonato). O total oficial da conta só fecha amanhã e substitui o parcial.
+  const p=D.views_parcial_hoje;
+  if(!p||p.data!==k)return null;
+  const official=countedSerie().find(r=>r.data===k)?.views;
+  return official===null||official===undefined?(Number(p.valor)||null):null;
+}
 function dailyValues(){
   const byDate={};countedSerie().forEach(r=>byDate[r.data]=r);
   const fBy={};(D.historico_seguidores?.serie||[]).forEach(r=>fBy[r.data]=r);
   return{
     followers:k=>k===START?null:(fBy[k]?.novos_no_dia??null),
-    views:k=>byDate[k]?.views??null,
+    views:k=>byDate[k]?.views??partialViews(k),
     posts:k=>byDate[k]?.publicacoes_feed??null,
   };
 }
@@ -464,8 +472,9 @@ function chartBuckets(field){
     for(let k=START;k<=end;k=addDays(k,1)){
       out.push({k,v:k===START&&field==='followers'?null:vals(k),goal:goalDayFor(field,k),
         label:dayNames[parseDate(k).getDay()]+' '+Number(k.slice(8)),
-        sub:k===today?'hoje':k===START&&field==='followers'?'base':'',
-        current:k===today,future:k>today,week:weekStartKey(k)});
+        sub:k===today?(field==='views'&&partialViews(k)!==null?'hoje · parcial':'hoje'):k===START&&field==='followers'?'base':'',
+        current:k===today,future:k>today,week:weekStartKey(k),
+        partialToday:field==='views'&&k===today&&partialViews(k)!==null});
     }
     return out;
   }
@@ -476,7 +485,8 @@ function chartBuckets(field){
       const sat=addDays(w,6),future=w>cur;
       out.push({k:w,v:future?null:sumRange(field,w,sat),goal:weekGoalFor(field,w),
         label:Number(w.slice(8))+'–'+Number(sat.slice(8)),
-        sub:w===cur?'atual':w<START?'parcial':'',current:w===cur,future,partial:w<START});
+        sub:w===cur?(field==='views'&&partialViews(today)!==null?'atual · parcial':'atual'):w<START?'parcial':'',current:w===cur,future,partial:w<START,
+        partialToday:field==='views'&&w===cur&&partialViews(today)!==null});
     }
     return out;
   }
@@ -487,7 +497,8 @@ function chartBuckets(field){
     const future=ym>curYm;
     out.push({k:ym,v:future?null:sumRange(field,from,to),goal:monthGoal(ym)[field],
       label:monthNames[Number(ym.slice(5,7))-1]+'/'+ym.slice(2,4),
-      sub:ym===curYm?'atual':'',current:ym===curYm,future});
+      sub:ym===curYm?(field==='views'&&partialViews(today)!==null?'atual · parcial':'atual'):'',current:ym===curYm,future,
+      partialToday:field==='views'&&ym===curYm&&partialViews(today)!==null});
     if(ym>curYm&&out.filter(b=>b.future).length>=2)break;
     const[y,m]=ym.split('-').map(Number);ym=(m===12?y+1:y)+'-'+String(m===12?1:m+1).padStart(2,'0');
   }
@@ -549,7 +560,7 @@ function mgChart(elId,field,opts){
     const cx=8+slot*i+slot/2;
     if(d.v!==null&&d.v!==undefined){
       const clipped=d.v>cap,h=Math.max(6,baseY-y(d.v)),ratio=paceRatio(d);
-      const fill=d.current?`url(#grad-${field})`:d.partial?'#454b74':ratio>=1?`url(#grad-${field})`:ratio>=0.6?'#d99a3d':'#c94f63';
+      const fill=d.partialToday?`url(#stripes-${field})`:d.current?`url(#grad-${field})`:d.partial?'#454b74':ratio>=1?`url(#grad-${field})`:ratio>=0.6?'#d99a3d':'#c94f63';
       if(d.current)svg+=`<rect x="${cx-barW/2-5}" y="${baseY-h-5}" width="${barW+10}" height="${h+5}" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-dasharray="4 4"/>`;
       svg+=`<rect x="${cx-barW/2}" y="${baseY-h}" width="${barW}" height="${h}" rx="8" fill="${fill}"/>`;
       if(clipped)svg+=`<path d="M${cx-barW/2-2},${baseY-h+14} l${barW/3},-7 l${barW/3},7 l${barW/3},-7" fill="none" stroke="#0c0d19" stroke-width="3.5" stroke-linejoin="round"/>`;
@@ -578,8 +589,10 @@ function mgChart(elId,field,opts){
   const cond=condClass(p,elapsed*100);
   const pending=real===null||real===undefined;
   const cons=pending?`aguardando <small>de ${fmt(Math.round(goal))} ${unit}</small>`
-    :`${opts.plus&&real>0?'+':''}${fmt(real)} <small>de ${opts.plus?'+':''}${fmt(Math.round(goal))} ${unit} ·</small> <span class="cond-${cond}">${p}%</span>`;
-  const note=field==='views'&&dailyValues().views(today)===null?'Instagram ainda não fechou o dia de hoje.':'';
+    :`${opts.plus&&real>0?'+':''}${fmt(real)}${cur.partialToday?' <small>parcial</small>':''} <small>de ${opts.plus?'+':''}${fmt(Math.round(goal))} ${unit} ·</small> <span class="cond-${cond}">${p}%</span>`;
+  const note=field==='views'&&partialViews(today)!==null
+    ?`Hoje parcial: ${fmt(partialViews(today))} views dos vídeos de hoje — total oficial fecha amanhã.`
+    :field==='views'&&dailyValues().views(today)===null?'Instagram ainda não fechou o dia de hoje.':'';
   $(elId).innerHTML=`
    <div class="mg-head"><span class="mg-title">${title}</span><span class="mg-cons" data-consolidated="${field}">${cons}</span></div>
    <div class="mg-bar"><i style="width:${Math.min(100,p)}%;background:${cond==='good'?'linear-gradient(90deg,#3fae7c,#65e0aa)':cond==='warn'?'linear-gradient(90deg,#d99a3d,#ffc879)':'linear-gradient(90deg,#c94f63,#ff8fa3)'}"></i></div>

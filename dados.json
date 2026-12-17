@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T20:59:32-03:00",
+  "atualizado_em": "2026-12-16T21:43:00-03:00",
   "fuso": "America/Sao_Paulo",
   "fonte": "Instagram (coletado pelo Bambu)",
   "perfil": {
@@ -418,7 +418,7 @@
                 },
                 "fabrica": {
                   "titulo": "Vídeo 3 da Fábrica (Você sabia?)",
-                  "views": 39,
+                  "views": 50,
                   "curtidas": 1,
                   "comentarios": 0,
                   "link": "https://www.instagram.com/reel/DhBoEhiMsp3/"
@@ -430,5 +430,12 @@
       }
     },
     "campeoes": []
+  },
+  "views_parcial_hoje": {
+    "data": "2026-12-16",
+    "valor": 1665,
+    "fonte": "Soma das views dos 6 vídeos do campeonato de hoje (Bambu + Fábrica), coletadas por vídeo via Instagram",
+    "coletado_em": "2026-12-16T21:43:00-03:00",
+    "nota": "Valor PARCIAL do dia, só para o gráfico não ficar vazio: o total oficial de views da conta só fecha no dia seguinte e substitui este parcial em serie_diaria. Atualização noturna (21h/21:30): recoleta as views dos vídeos do dia, atualiza valor/coletado_em e a data; quando o dia fechar, grava o oficial em serie_diaria e o parcial passa a ser do novo dia."
   }
 }
