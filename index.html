@@ -291,7 +291,7 @@
 </div>
 </section>
 
-<section id="rankingTab" hidden><div class="ranking-hero"><div class="eyebrow">LIGA UNIVERSO IA · TEMPORADA ATUAL</div><h2>🏆 Ranking dos Posts</h2><p>Publicações recentes, números reais.</p></div><div class="ranking-tabs"><button class="active" data-ranking="general" onclick="showRanking('general')">🏆 Geral</button><button data-ranking="views" onclick="showRanking('views')">👁 Views</button><button data-ranking="comments" onclick="showRanking('comments')">💬 Comentários</button><button data-ranking="likes" onclick="showRanking('likes')">❤️ Curtidas</button></div><div id="rankingLeague"></div><p class="league-note">Pontos = média de views, curtidas e comentários vs. o melhor post.</p></section>
+<section id="rankingTab" hidden><div class="ranking-hero"><div class="eyebrow">LIGA UNIVERSO IA · TEMPORADA ATUAL</div><h2>🏆 Ranking dos Posts</h2><p>Publicações recentes, números reais.</p></div><div class="ranking-tabs"><button class="active" data-ranking="general" onclick="showRanking('general')">🏆 Geral</button><button data-ranking="views" onclick="showRanking('views')">👁 Views</button><button data-ranking="comments" onclick="showRanking('comments')">💬 Comentários</button><button data-ranking="likes" onclick="showRanking('likes')">❤️ Curtidas</button></div><div id="rankingLeague"></div><p class="league-note">Ordenado por views, da maior para a menor. Empate: curtidas, depois comentários.</p></section>
 
 <section id="videosTab" hidden>
 <div class="ranking-hero"><div class="eyebrow">SÉRIES DO BAMBU · UNIVERSO IA</div><h2>🎬 Vídeos Novos</h2>
@@ -766,20 +766,17 @@ function showRanking(mode){rankingMode=mode;
 function renderRanking(){
   if(!D)return;
   const posts=(D.ranking||[]).slice();
-  const max={views:Math.max(1,...posts.map(p=>p.views||0)),curtidas:Math.max(1,...posts.map(p=>p.curtidas||0)),
-             comentarios:Math.max(1,...posts.map(p=>p.comentarios||0))};
-  posts.forEach(p=>p._score=Math.round(((p.views||0)/max.views+(p.curtidas||0)/max.curtidas+(p.comentarios||0)/max.comentarios)/3*100));
-  const sortKey={general:'_score',views:'views',comments:'comentarios',likes:'curtidas'}[rankingMode];
-  posts.sort((a,b)=>(b[sortKey]||0)-(a[sortKey]||0));
+  const sortKey={general:'views',views:'views',comments:'comentarios',likes:'curtidas'}[rankingMode];
+  posts.sort((a,b)=>((b[sortKey]||0)-(a[sortKey]||0))||((b.views||0)-(a.views||0))||((b.curtidas||0)-(a.curtidas||0))||((b.comentarios||0)-(a.comentarios||0)));
   const medals=['gold','silver','bronze'];
   $('rankingLeague').innerHTML=`<div class="league-wrap"><div class="league-head">
     <strong>Liga Universo IA</strong><span>${posts.length} publicações recentes · dados reais</span></div>
     <div class="league-scroll"><table class="league-table"><thead><tr><th>#</th><th>Publicação</th>
-    <th>Pontos</th><th>Views</th><th>Comentários</th><th>Curtidas</th><th>Compart.</th></tr></thead><tbody>
+    <th>Views</th><th>Comentários</th><th>Curtidas</th><th>Compart.</th></tr></thead><tbody>
     ${posts.map((p,i)=>`<tr><td><span class="league-pos ${medals[i]||''}">${i+1}</span></td>
       <td><div class="league-post"><div><b>${p.link?`<a class="league-link" href="${p.link}" target="_blank" rel="noopener">${esc(p.titulo)}</a>`:esc(p.titulo)}</b>
       <small>${new Date(p.postado_em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} · ${new Date(p.postado_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div></div></td>
-      <td class="league-score">${p._score}</td><td>${fmt(p.views)}</td><td>${fmt(p.comentarios)}</td>
+      <td>${fmt(p.views)}</td><td>${fmt(p.comentarios)}</td>
       <td>${fmt(p.curtidas)}</td><td>${fmt(p.compartilhamentos)}</td></tr>`).join('')}
     </tbody></table></div></div>`;
 }
